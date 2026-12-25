@@ -324,7 +324,132 @@ window.Chang.researcher = {
 window.Chang.notes = {
   heading: ['Notebook', '随笔'],
   empty: ['In preparation.', '整理中。'],
-  items: []
+  items: [
+    {
+      id: 'three-books',
+      date: '2026-12-25',
+      author: 'Chang Huang',
+      location: 'Winchester',
+      title: ['Three Books from the Past Ten Years', '10年以来的3本书'],
+      summary: ['McLuhan, Merleau-Ponty and the handbook from Delft.', '麦克卢汉、梅洛-庞蒂，还有代尔夫特的那本工具书。'],
+      paragraphs: [
+        ['It’s Christmas Day, 2026, and I’m writing the first note for my website. I wanted to start with three books that have had quite an influence on me.',
+         '今天想发我个人网站的首篇 Notes，刚好是 2026 年圣诞节。其实首篇我最想谈谈的是三本书，因为这三本书对我的影响还挺大的。'],
+        {heading: ['01 Marshall McLuhan', '01　麦克卢汉'], book: 'Marshall McLuhan & Quentin Fiore · The Medium Is the Massage · 1967'},
+        ['The first person who comes to mind, naturally, is Marshall McLuhan. And then there’s that line of his, “The medium is the message.”',
+         '第一个想到的，自然而然就是麦克卢汉。还有他的那句话，“The medium is the message.” 媒介即讯息。'],
+        ['How do I put it? What I took from this book was a way of looking at art and design through communication studies, or more broadly, the humanities and social sciences, especially sociology. To me, art and design are both a message we send out into the world and a medium for doing so.',
+         '怎么说呢，这本书给我最大的一个认知，就是让我从传播学的角度，或者说从人文社科，尤其是社会学的角度，来看待艺术与设计。因为我觉得，艺术设计本身也是传递给世界的一种信息、一种媒介。'],
+        ['So I think there’s more to it than an artist expressing themselves. The way I see it, an artist’s expression is personal. I’m not saying there’s anything wrong with that. But for someone unfamiliar with it, there’s a bit of a barrier. That’s the polite way of putting it. To be blunt, we can get a little set in our ways.',
+         '所以我觉得它并不单是艺术家的表达。艺术家的表达，其实在我看来是个人的，没有说它不好。相对而言，对于不熟悉它的人来说，它多少有一些门槛。当然，这是好听的说法。说难听点，也会有些固步自封。'],
+        ['But if you approach making art as a form of communication, you keep asking yourself, how will people understand this work? What might it open up for them? Of course, art itself has been moving in that direction too. Contemporary art puts a lot of emphasis on the audience taking part, doesn’t it?',
+         '但如果从传播学的角度去做艺术，艺术家时时刻刻都会去想，社会怎么理解这件作品？它能给人什么启迪？当然，艺术本身也在往这个方面发展。所谓当代艺术，本身也在强调观众的参与，对吧？'],
+        ['That’s quite a change from some of the oil paintings of the last century. They served the rich and powerful, sometimes simply as a visual record, a decoration or a sign of luxury.',
+         '这跟上个世纪有些油画就不太一样了。那些画为达官贵人服务，甚至纯粹用来记录影像、做装饰，作为奢华的一种象征。'],
+        ['So what I care about is what art does, its social function, and how its human value can reach and benefit everyone. I’d even call that its “sense of design”. I think it was this conviction that gradually drew me towards becoming a designer.',
+         '所以，我在意的其实是艺术的这种功能性，这种社科功能性和这种人文普惠。我甚至会把这定义为艺术的“设计感”。我觉得，正是从这个价值观出发，我才慢慢开始转向做设计师。'],
+        {heading: ['02 Maurice Merleau-Ponty', '02　梅洛-庞蒂'], book: ['The World of Perception', '《知觉的世界》 · The World of Perception']},
+        ['Speaking of becoming a designer, I think most of us born in the ’90s who went into design in China were influenced by *The Design of Everyday Things* in one way or another. For me, though, that book was a side branch.',
+         '说到设计，我觉得至少在中国，我们这一代 90 后设计师，多少都受到了《设计心理学》的影响吧。但其实对我来说，《设计心理学》是一个旁支。'],
+        ['One of the concepts in *The Design of Everyday Things* is affordance, a term coined by the ecological psychologist James J. Gibson. I also see close connections with phenomenology and psychophysics. It was in that second phase, around the time I went abroad, that I started paying attention to affordances.',
+         '《设计心理学》里有个概念叫可供性（affordance），最早由生态心理学家詹姆斯·吉布森（J. J. Gibson）提出。而可供性呢，我觉得它跟现象学、心理物理学这两个学科都有很深的联系。在第二个阶段，也就是差不多在我出国之后吧，我就开始关注可供性了。'],
+        ['It’s quite something, isn’t it, how many philosophers, psychologists, aestheticians and theorists came out of Europe and America in the mid to late twentieth century.',
+         '其实很感慨哈，上个世纪中后期，欧美出了太多的哲学家、心理学家、美学家、理论家。'],
+        ['That influence was there in the background. So my second choice isn’t *The Design of Everyday Things* after all. In those years I kept coming back to a book by the French phenomenologist Maurice Merleau-Ponty, *The World of Perception*. Both that book and McLuhan’s had a huge influence on me.',
+         '当然，这个影响其实是隐性的。第二本书反而不是《设计心理学》。第二本对我影响特别大的，是法国现象学大师梅洛-庞蒂的《知觉的世界》。那几年我一直在看这本书。它和上一本麦克卢汉的书，我觉得对我影响都很大。'],
+        ['Later, as I got more interested in design, two things caught my attention. One was psychology, looking inwards, searching within. The other was looking outwards at the influence of our surroundings. So the second book was about how to understand this world we perceive.',
+         '后来慢慢转向设计，我就开始关注两件事。一个是往内走、内求的心理学，一个就是往外看，关注环境的影响。所以第二本书，就是看如何去理解这个感知的世界。'],
+        ['And when you look inwards, that voice inside you matters too. That second book was really, really, really important to me.',
+         '当然，往内求，内心的这种声音也很重要，对吧？我觉得第二本书是蛮、蛮、蛮重要的。'],
+        {heading: ['03 The handbook from Delft', '03　代尔夫特的那本工具书']},
+        ['The third book was much more technical. It was a handbook, actually, and it had a huge influence on me. This one had little to do with values. I think it was a textbook from Delft University of Technology. Was it called *Design Methodology* or something like that?',
+         '第三本书相对而言就非常偏技术了。其实是一本工具书，对我影响甚大。这回就无关乎价值观了。应该是荷兰代尔夫特理工大学的一本教科书吧。叫那个……《设计方法论》还是什么？'],
+        ['That book was where I finally found a knife, a knife and fork. It showed me how to digest all this.',
+         '那本书让我真正找到了刀子，找到了刀叉，让我知道怎么把这些东西吃下去。'],
+        {quote: ['Or maybe it was a torch to help me find my way. Just because you have a light inside you doesn’t mean you can find the lighthouse.',
+                 '或者说，是一盏探路灯吧。你心中有光，不代表你能找到那个灯塔。']},
+        ['On a practical level, that book made me realise how many ways there are to take something apart, like Cook Ding carving up an ox. Right?',
+         '在技术层面，这本书真正让我知道，哦，这个世界上有这么多“庖丁解牛”的方法。Right？'],
+        ['It was only later that I realised all three were introductory books. During my master’s and PhD, I began to see just how many different methodologies there were.',
+         '当然，这三本书，后来我才发现，其实都是初级的。到了硕博阶段，我才知道，原来这个世界上还有各种不同的方法论。'],
+        ['I just wanted to take a moment to say that, in fifteen years of studying, these are the three books that have had the biggest influence on me.',
+         '我只想感慨一下，过去十五年的学习里，其实这三本书是对我影响最大的。'],
+        {heading: ['Hand, heart, head', '手、心、脑']},
+        ['So gradually I came up with a theory of my own, I suppose. Hand, heart, head. The three of them together. Make. Be a maker, right?',
+         '所以后来我就逐渐形成了自己的一套理论吧，就是手、心、脑，三合一。Make，就 be a maker，对吧？'],
+        ['And the words I put alongside hand, heart and head are *idea*, *fact* and *concept*.',
+         '手、心、脑对应的，我觉得就是 idea 和 fact，还有 concept，对吧？'],
+        ['An *idea*, for me, is a good thought, something worth saying.', '*idea* 其实更多的就是有一个好的点子、好的内容。'],
+        ['*Fact* is about what’s objectively there. You have to see things as they are. Whether you’re making art or doing design, if you lose touch with reality, with the soil you’re rooted in, you won’t get very far.',
+         '*fact* 对应的就是客观事实。你要如实观照。不论是搞艺术还是搞设计，你脱离了真实，脱离了土壤，其实你是走不远的。'],
+        ['Then there’s *concept*. You need your own sense of what you value. All the work you do in art and design, in literature and creative practice, is there to guide.',
+         '然后再就是 *concept*，你要有自己的价值取向。因为你做所有的艺术与设计、文学与创作，都是为了去引导。'],
+        ['You’re a searchlight, you’re a navigator, you’re a compass, right? So you have to guide. You really can’t do that without a concept.',
+         '你是探照灯，你是导航器，你是指南针，对吧？所以你得去引导。你没有这个 concept，其实是不可能的。'],
+        ['So it’s two triangles put together to form a six-pointed star.', '所以，是两个三角形拼成的一个六芒星。'],
+        ['And gradually, I suppose, that six-pointed star became a system of my own for teaching, creating and communicating.',
+         '慢慢地，这个六芒星就成了我自己的一套教学、创作，或者说交流的体系吧。']
+      ],
+      photos: [
+        {
+          src: 'assets/notes/lighthouse.jpg',
+          after: 1, size: [1774, 887],
+          alt: ['Pages turn into waves beneath a lighthouse beam.', '书页化作海浪，远处的灯塔投来一束橙光。'],
+          caption: ['Finding the way · AI illustration', '探路灯 · AI 插画']
+        },
+        {
+          src: ['assets/notes/hand-heart-head-en.svg', 'assets/notes/hand-heart-head-zh.svg'],
+          after: 30, size: [360, 355], small: true,
+          alt: ['Two overlapping triangles', '两个三角形叠成六芒星'],
+          caption: ['Sketch 01 / Hand, heart, head', '草图 01 / 手、心、脑']
+        }
+      ],
+      reflection: {
+        title: ['Who gets to turn the beam?', '谁来转动那束光？'],
+        paragraphs: [
+          ['What stayed with me in the third section was the torch. By the time I reached the six-pointed star, the light had shifted. At first, someone is looking for a way forward, borrowing a little light from a book to find a lighthouse. Then, talking about *concept*, the author says, “You’re a searchlight.”',
+           '我读到第三本书时，记住了“探路灯”。读到六芒星，才发现灯换了位置。前面是一个人在找路，想借一本书看清远处的灯塔。后面讲到 concept，作者说，“你是探照灯”。'],
+          ['That leaves me with a question. Early on, the author cares deeply about the audience taking part. By the end, the artist has a responsibility to guide. Suppose someone in an interactive exhibition turns the beam towards a place the artist never meant to illuminate. Would the artist be willing to follow them and take a look?',
+           '这里我想追问一句。开头谈艺术，作者很在意观众的参与。到了结尾，创作者又得去引导。假如在一件互动作品里，观众把那束光转向了作者没打算照亮的地方，作者愿不愿意跟过去看一眼？']
+        ]
+      },
+      reading: {
+        title: ['Books and side paths', '书和旁支'],
+        links: [
+          {
+            title: 'The Medium Is the Massage',
+            url: 'https://books.google.com/books/about/The_Medium_is_the_Massage.html?id=TX62zwEACAAJ',
+            description: ['The 1967 edition by Marshall McLuhan and Quentin Fiore. The title uses *Massage*.',
+                          '1967 年版书目。麦克卢汉与昆廷·菲奥里合著，书名用的是 *Massage*。']
+          },
+          {
+            title: 'The Medium Is the Message',
+            url: 'https://web.mit.edu/allanmc/www/mcluhan.mediummessage.pdf',
+            description: ['Chapter one of *Understanding Media* (1964). The phrase uses *Message*. PDF hosted by MIT.',
+                          '《理解媒介》（1964）第一章。那句“媒介即讯息”用的是 *Message*。MIT 收录的英文原文，PDF。']
+          },
+          {
+            title: 'The World of Perception',
+            url: 'https://books.google.com/books/about/The_World_of_Perception.html?id=oZF_AgAAQBAJ',
+            description: ['The book grew out of seven talks Merleau-Ponty gave on French radio in 1948.',
+                          '《知觉的世界》源自梅洛-庞蒂 1948 年在法国电台做的七次讲座。']
+          },
+          {
+            title: 'Affordances and Design',
+            url: 'https://jnd.org/affordances-and-design/',
+            description: ['Don Norman revisits Gibson’s idea of affordance and asks how what we can do differs from what we perceive we can do.',
+                          '唐·诺曼回顾吉布森提出的可供性，讨论“能做什么”和“看得出能做什么”之间的区别。']
+          },
+          {
+            title: 'Delft Design Guide',
+            url: 'https://research.tudelft.nl/en/publications/delft-design-guide-design-strategies-and-methods/',
+            description: ['*A possible match for the third book.* TU Delft’s record for its 2013 guide to design strategies and methods. The exact book remains unconfirmed.',
+                          '第三本书的候选书目　代尔夫特理工大学收录的 2013 年版设计方法指南，尚不能确定是否为文中那一本。']
+          }
+        ]
+      }
+    }
+  ]
 };
 window.Chang.about = {
   name: 'Chang',
@@ -346,8 +471,8 @@ window.Chang.journal=(()=>{
   for(const p of sorted)available.set(p.date,1+(available.get(p.date)||0));
   let month=(sorted[0]?.date||today).slice(0,7),filter='',query='',limit=10;
   const copy={
-    en:['All notes','Today','Previous month','Next month','Search notes','No notes here yet.','Show more','Draft example','AI marginalia','A reading by AI, separate from the author’s text.','Generated from the text','Photo','Back to notes','Mon Tue Wed Thu Fri Sat Sun','Notes','View image','Read','Text draft','Original words'],
-    zh:['全部随笔','今天','上个月','下个月','搜索随笔','这里还没有随笔。','显示更多','示例草稿 · 待确认','AI 旁注','以下是 AI 的理解，和作者原文分开呈现。','根据文字生成的图案','照片','返回随笔','一 二 三 四 五 六 日','随笔','查看大图','阅读','整理稿 · 待确认','当时的原话']
+    en:['All notes','Today','Previous month','Next month','Search notes','No notes here yet.','Show more','Draft example','AI commentary','A reading by AI, separate from the author’s text.','Generated from the text','Photo','Back to notes','Mon Tue Wed Thu Fri Sat Sun','Notes','View image','Read','Text draft','Original words'],
+    zh:['全部随笔','今天','上个月','下个月','搜索随笔','这里还没有随笔。','显示更多','示例草稿 · 待确认','AI 点评','以下是 AI 的理解，和作者原文分开呈现。','根据文字生成的图案','照片','返回随笔','一 二 三 四 五 六 日','随笔','查看大图','阅读','整理稿 · 待确认','当时的原话']
   };
   function dateLabel(date,lang,short=false){
     const d=new Date(date+'T12:00:00');
@@ -357,19 +482,24 @@ window.Chang.journal=(()=>{
     return new Date(m+'-01T12:00:00').toLocaleDateString(l==='zh'?'zh-CN':'en-GB',{year:'numeric',month:'long'});
   }
   const loc=(a,l)=>esc(pick(a,l));
+  // *Words* between asterisks are set in italics, for titles of books and for terms.
+  const rich=(a,l)=>loc(a,l).replace(/\*([^\s*](?:[^*]*[^\s*])?)\*/g,'<i>$1</i>');
+  // Every word of a note can be searched, whichever part it stands in. Addresses of links are left out.
+  const words=v=>Array.isArray(v)?v.map(words).join(' '):v&&typeof v==='object'?words(Object.keys(v).filter(k=>k!=='url').map(k=>v[k])):String(v??'');
+  const text=p=>words([p.date,p.author,p.location,p.title,p.summary,p.paragraphs,p.verbatim,p.reflection,p.reading,(p.photos||[]).map(f=>f.caption)]).replace(/\*/g,'').toLowerCase();
   function calendar(l){
     const t=copy[l],[y,m]=month.split('-').map(Number),offset=(new Date(y,m-1,1).getDay()+6)%7;
     const count=new Date(y,m,0).getDate();
     let html='<div class="calTop"><button data-move="-1" aria-label="'+t[2]+'">←</button><button class="month" data-month="'+month+'" aria-pressed="'+(filter===month)+'">'+label(month,l)+'</button><button data-move="1" aria-label="'+t[3]+'">→</button></div><div class="days">'+t[13].split(' ').map(c=>'<span>'+c+'</span>').join('')+'<span></span>'.repeat(offset);
     for(let i=1;i<=count;i++){
       const date=month+'-'+pad(i),n=available.get(date)||0;
-      html+='<button class="day'+(n?' written':'')+(today===date?' today':'')+'" data-day="'+date+'" aria-label="'+dateLabel(date,l)+' · '+n+(l==='zh'?' 篇':' notes')+'" aria-pressed="'+(filter===date)+'">'+i+'</button>';
+      html+='<button class="day'+(n?' written':'')+(today===date?' today':'')+'" data-day="'+date+'" aria-label="'+dateLabel(date,l)+' · '+n+(l==='zh'?' 篇':n===1?' note':' notes')+'" aria-pressed="'+(filter===date)+'">'+i+'</button>';
     }
     return html+'</div>';
   }
   function match(){
     const q=query.trim().toLowerCase();
-    return sorted.filter(p=>(!filter||p.date.startsWith(filter))&&(!q||[p.date,...p.title,...p.summary,...p.paragraphs.flat(),...(p.verbatim||[]),...(p.reflection||[]).flat(),...(p.photos||[]).flatMap(f=>f.caption||[])].join(' ').toLowerCase().includes(q)));
+    return sorted.filter(p=>(!filter||p.date.startsWith(filter))&&(!q||text(p).includes(q)));
   }
   function listings(l){
     const t=copy[l],res=match(),isFiltered=Boolean(filter||query);
@@ -380,7 +510,7 @@ window.Chang.journal=(()=>{
     for(const p of res.slice(0,limit)){
       const badge=p.sample?t[7]:p.draft?t[17]:'';
       const thumb=p.photos?.[0];
-      html+='<a class="entryRow" href="#notes/'+p.id+'/read"><time datetime="'+p.date+'">'+dateLabel(p.date,l)+'</time><div><h2>'+loc(p.title,l)+'</h2><p>'+loc(p.summary,l)+'</p>'+(badge?'<small>'+badge+'</small>':'')+'</div>'+(thumb?'<img alt="" loading="lazy"'+picture(thumb.src,'(max-width: 635px) 22vw, 17vw')+'>':'<span class="thumb" aria-hidden="true">'+art(p,true)+'</span>')+'<span class="entryArrow" aria-hidden="true">↗</span></a>';
+      html+='<a class="entryRow" href="#notes/'+p.id+'/read"><time datetime="'+p.date+'">'+dateLabel(p.date,l)+'</time><div><h2>'+loc(p.title,l)+'</h2><p>'+loc(p.summary,l)+'</p>'+(badge?'<small>'+badge+'</small>':'')+'</div>'+(thumb?'<img alt="" loading="lazy"'+picture(pick(thumb.src,l),'(max-width: 635px) 22vw, 17vw')+'>':'<span class="thumb" aria-hidden="true">'+art(p,true)+'</span>')+'<span class="entryArrow" aria-hidden="true">↗</span></a>';
     }
     if(limit<res.length)html+='<button class="more" data-more="1">'+t[6]+'</button>';
     return html;
@@ -421,7 +551,7 @@ window.Chang.journal=(()=>{
   }
   // The same Chinese text always yields the same drawing, even in English view.
   function art(p,mini=false){
-    const text=p.paragraphs.map(a=>a[1]).join('。');
+    const text=p.paragraphs.filter(Array.isArray).map(a=>a[1]).join('。').replace(/\*/g,'');
     const parts=text.split(/[。，、？！；：\n…]+/).filter(Boolean);
     const len=parts.map(s=>Array.from(s).length);if(!len.length)len.push(1);
     const seed=Array.from(text).reduce((s,ch,i)=>(s+(i+1)*ch.codePointAt(0))%8191,0)/8191;
@@ -461,23 +591,35 @@ window.Chang.journal=(()=>{
     }
     return '<svg viewBox="0 0 720 306" aria-hidden="true" color="'+colour+'" fill="none" stroke="currentColor" stroke-width="'+(mini?3.4:1.16)+'" stroke-linejoin="round">'+d+'</svg>';
   }
+  // A paragraph is a pair of texts. A heading may name the book it is about, a quote is a line to dwell on.
+  function part(a,l){
+    if(Array.isArray(a))return '<p class="writing">'+rich(a,l)+'</p>';
+    if(a.quote)return '<p class="writing pull">'+rich(a.quote,l)+'</p>';
+    return '<h2 class="part">'+loc(a.heading,l)+'</h2>'+(a.book?'<p class="book">'+rich(a.book,l)+'</p>':'');
+  }
   function article(p,l){
     const t=copy[l],badge=p.sample?t[7]:p.draft?t[17]:'';
-    let html='<article class="reader noteStory"><div class="pageTitle"><a class="return" href="#notes">← '+t[12]+'</a><h1>'+loc(p.title,l)+'</h1><p class="meta"><time datetime="'+p.date+'">'+dateLabel(p.date,l)+'</time>'+(badge?' · '+badge:'')+'</p></div>';
+    let html='<article class="reader noteStory"><div class="pageTitle"><a class="return" href="#notes">← '+t[12]+'</a><h1>'+loc(p.title,l)+'</h1><p class="meta"><time datetime="'+p.date+'">'+dateLabel(p.date,l)+'</time>'+[p.author,p.location,badge].filter(Boolean).map(x=>' · '+loc(x,l)).join('')+'</p></div>';
     const after=n=>{
       const photos=(p.photos||[]).filter(x=>x.after===n);
       let out='';
       const sizes='(max-width: 635px) 72vw, '+(photos.length>1?'min(46vw, 500px)':'min(92vw, 1000px)');
-      if(photos.length)out+='<div class="photoSet '+(photos.length>1?'paired':'')+'">'+photos.map(f=>'<figure class="plate"><button aria-label="'+t[15]+'" type="button" class="zoom"><img loading="lazy"'+picture(f.src,sizes)+' alt="'+loc(f.alt,l)+'"><span aria-hidden="true">＋</span></button>'+(f.caption?'<figcaption class="credit">'+loc(f.caption,l)+'</figcaption>':'')+'</figure>').join('')+'</div>';
+      if(photos.length)out+='<div class="photoSet '+(photos.length>1?'paired':'')+'">'+photos.map(f=>{
+        // Its size lets the page keep the place free, so that the text does not jump when a picture arrives.
+        const img='<img loading="lazy"'+picture(pick(f.src,l),sizes)+(f.size?' width="'+Number(f.size[0])+'" height="'+Number(f.size[1])+'"':'')+' alt="'+loc(f.alt,l)+'">';
+        return '<figure class="plate'+(f.small?' small">'+img:'"><button aria-label="'+t[15]+'" type="button" class="zoom">'+img+'<span aria-hidden="true">＋</span></button>')+(f.caption?'<figcaption class="credit">'+loc(f.caption,l)+'</figcaption>':'')+'</figure>';
+      }).join('')+'</div>';
       if(p.visual!==false&&!photos.length&&n===(p.visual?.after??1)&&(!p.photos?.length||p.visual?.after!==undefined)){
         out+='<figure class="writingArt">'+art(p)+'<figcaption>'+loc(p.visual?.label||t[10],l)+'</figcaption></figure>';
       }
       return out;
     };
     html+=after(0);
-    p.paragraphs.forEach((para,i)=>{html+='<p class="writing">'+loc(para,l)+'</p>'+after(i+1);});
+    p.paragraphs.forEach((para,i)=>{html+=part(para,l)+after(i+1);});
     if(p.verbatim)html+='<blockquote><small>'+t[18]+'</small>'+loc(p.verbatim,l)+'</blockquote>';
-    if(p.reflection?.length)html+='<details class="annotation"><summary>'+t[8]+'</summary><small>'+t[9]+'</small>'+p.reflection.map(s=>'<p>'+loc(s,l)+'</p>').join('')+'</details>';
+    const remark=Array.isArray(p.reflection)?{paragraphs:p.reflection}:p.reflection;
+    if(remark?.paragraphs?.length)html+='<aside class="annotation" aria-label="'+t[9]+'"><small>'+t[8]+'</small>'+(remark.title?'<h2>'+loc(remark.title,l)+'</h2>':'')+remark.paragraphs.map(s=>'<p>'+rich(s,l)+'</p>').join('')+'</aside>';
+    if(p.reading?.links?.length)html+='<section class="sources"><h2>'+loc(p.reading.title,l)+'</h2><ul>'+p.reading.links.map(a=>'<li><a href="'+esc(a.url)+'" target="_blank" rel="noopener noreferrer">'+loc(a.title,l)+' ↗</a>'+(a.description?'<p>'+rich(a.description,l)+'</p>':'')+'</li>').join('')+'</ul></section>';
     const next=sorted[(sorted.indexOf(sorted.find(n=>n.id===p.id))+1)%sorted.length];
     html+='<nav class="after"><a href="#notes">← '+t[12]+'</a>'+(next&&next.id!==p.id?'<a href="#notes/'+next.id+'/read">'+loc(next.title,l)+' →</a>':'')+'</nav></article>';
     return html;
