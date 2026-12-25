@@ -4,12 +4,12 @@ window.Chang=(()=>{
   const classes=['design','education','research'];
   const tones=['#bb2b1f','#986600','#1939b0'];
   const enText={
-    labels:['Designer','Educator','Researcher'],about:'About',home:'Home',
+    labels:['Designer','Educator','Researcher'],notes:'Notes',about:'About',home:'Home',
     pic:'Digital illustration',next:'Next quotation',play:'Resume changing quotations',pause:'Pause changing quotations',touch:'Tap to preview, then tap again or use the arrow to enter.',
     read:'Read more',back:'Back to',close:'Close',view:'View image',pdf:'Open PDF',pauseMedia:'Pause',sections:'Sections',more:'More',date:'Project status',edition:'Made at'
   };
   const zhText={
-    labels:['设计师','教育者','研究者'],about:'关于',home:'首页',
+    labels:['设计师','教育者','研究者'],notes:'随笔',about:'关于',home:'首页',
     pic:'数字插图',next:'换一句',play:'继续自动换句',pause:'暂停自动换句',touch:'轻点预览，再点一次或点箭头进入。',
     read:'阅读全文',back:'返回',close:'关闭',view:'查看大图',pdf:'打开 PDF',pauseMedia:'暂停',sections:'身份导航',more:'更多页面',date:'项目状态',edition:'生成于'
   };
@@ -19,7 +19,7 @@ window.Chang=(()=>{
     if(typeof url!=='string'||!/^assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:jpe?g|webp|png|gif|svg|mp4|webm|pdf)$/i.test(url))throw new Error('Invalid media path: '+url);
     return url;
   }
-  // Every photo in the three sections has a small and a medium copy beside it, made by tools/images.cjs.
+  // Every photo has a small and a medium copy beside it, made by tools/images.cjs.
   // Cards and reading pages load those. The original loads only when a visitor enlarges the picture.
   const copies=url=>/\.jpe?g$/i.test(url)?['s','m'].map(k=>url.replace(/(\.\w+)$/,'-'+k+'$1')):[];
   function picture(url,sizes){
@@ -28,7 +28,7 @@ window.Chang=(()=>{
   }
   function parseRoute(hash){
     const [name,slug,mode]=hash.replace(/^#/,'').split('/');
-    if(name==='about'||name==='home'||!ids.includes(name))return {name:name==='about'?'about':'home',item:0,full:false};
+    if(name==='about'||name==='home'||![...ids,'notes'].includes(name))return {name:name==='about'?'about':'home',item:0,full:false};
     const list=window.Chang[name].items;
     const i=list.findIndex((p,n)=>p.id===slug||String(n+1)===slug);
     return {name,item:Math.max(0,i),full:i>=0&&mode==='read'};
@@ -319,6 +319,13 @@ window.Chang.researcher = {
     }
   ]
 };
+// Notes that Chang has approved, newest first.
+// New conversations and photographs belong in drafts/ until then.
+window.Chang.notes = {
+  heading: ['Notebook', '随笔'],
+  empty: ['In preparation.', '整理中。'],
+  items: []
+};
 window.Chang.about = {
   name: 'Chang',
   bio: [
@@ -327,6 +334,156 @@ window.Chang.about = {
   ],
   email: ''
 };
+'use strict';
+// The calendar indexes local editorial dates. Never import a conversation or image automatically.
+window.Chang.journal=(()=>{
+  const {notes,esc,pick,picture}=window.Chang;
+  const pad=n=>String(n).padStart(2,'0');
+  const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const today=key(new Date());
+  const sorted=notes.items.map((p,i)=>({...p,index:i})).sort((a,b)=>b.date.localeCompare(a.date));
+  const available=new Map();
+  for(const p of sorted)available.set(p.date,1+(available.get(p.date)||0));
+  let month=(sorted[0]?.date||today).slice(0,7),filter='',query='',limit=10;
+  const copy={
+    en:['All notes','Today','Previous month','Next month','Search notes','No notes here yet.','Show more','Draft example','AI marginalia','A reading by AI, separate from the author’s text.','Generated from the text','Photo','Back to notes','Mon Tue Wed Thu Fri Sat Sun','Notes','View image','Read','Text draft','Original words'],
+    zh:['全部随笔','今天','上个月','下个月','搜索随笔','这里还没有随笔。','显示更多','示例草稿 · 待确认','AI 旁注','以下是 AI 的理解，和作者原文分开呈现。','根据文字生成的图案','照片','返回随笔','一 二 三 四 五 六 日','随笔','查看大图','阅读','整理稿 · 待确认','当时的原话']
+  };
+  function dateLabel(date,lang,short=false){
+    const d=new Date(date+'T12:00:00');
+    return d.toLocaleDateString(lang==='zh'?'zh-CN':'en-GB',{year:short?undefined:'numeric',month:short?'short':'long',day:'numeric'});
+  }
+  function label(m,l){
+    return new Date(m+'-01T12:00:00').toLocaleDateString(l==='zh'?'zh-CN':'en-GB',{year:'numeric',month:'long'});
+  }
+  const loc=(a,l)=>esc(pick(a,l));
+  function calendar(l){
+    const t=copy[l],[y,m]=month.split('-').map(Number),offset=(new Date(y,m-1,1).getDay()+6)%7;
+    const count=new Date(y,m,0).getDate();
+    let html='<div class="calTop"><button data-move="-1" aria-label="'+t[2]+'">←</button><button class="month" data-month="'+month+'" aria-pressed="'+(filter===month)+'">'+label(month,l)+'</button><button data-move="1" aria-label="'+t[3]+'">→</button></div><div class="days">'+t[13].split(' ').map(c=>'<span>'+c+'</span>').join('')+'<span></span>'.repeat(offset);
+    for(let i=1;i<=count;i++){
+      const date=month+'-'+pad(i),n=available.get(date)||0;
+      html+='<button class="day'+(n?' written':'')+(today===date?' today':'')+'" data-day="'+date+'" aria-label="'+dateLabel(date,l)+' · '+n+(l==='zh'?' 篇':' notes')+'" aria-pressed="'+(filter===date)+'">'+i+'</button>';
+    }
+    return html+'</div>';
+  }
+  function match(){
+    const q=query.trim().toLowerCase();
+    return sorted.filter(p=>(!filter||p.date.startsWith(filter))&&(!q||[p.date,...p.title,...p.summary,...p.paragraphs.flat(),...(p.verbatim||[]),...(p.reflection||[]).flat(),...(p.photos||[]).flatMap(f=>f.caption||[])].join(' ').toLowerCase().includes(q)));
+  }
+  function listings(l){
+    const t=copy[l],res=match(),isFiltered=Boolean(filter||query);
+    let title=filter?(filter.length===7?label(filter,l):dateLabel(filter,l)):t[0];
+    if(query)title+=' · “'+esc(query)+'”';
+    let html='<div class="journalLabel"><span>'+title+'</span>'+(isFiltered?'<button data-clear="1">'+t[0]+' ×</button>':'')+'</div>';
+    if(!res.length)return html+'<p class="empty">'+(sorted.length?t[5]:loc(notes.empty,l))+'</p>';
+    for(const p of res.slice(0,limit)){
+      const badge=p.sample?t[7]:p.draft?t[17]:'';
+      const thumb=p.photos?.[0];
+      html+='<a class="entryRow" href="#notes/'+p.id+'/read"><time datetime="'+p.date+'">'+dateLabel(p.date,l)+'</time><div><h2>'+loc(p.title,l)+'</h2><p>'+loc(p.summary,l)+'</p>'+(badge?'<small>'+badge+'</small>':'')+'</div>'+(thumb?'<img alt="" loading="lazy"'+picture(thumb.src,'(max-width: 635px) 22vw, 17vw')+'>':'<span class="thumb" aria-hidden="true">'+art(p,true)+'</span>')+'<span class="entryArrow" aria-hidden="true">↗</span></a>';
+    }
+    if(limit<res.length)html+='<button class="more" data-more="1">'+t[6]+'</button>';
+    return html;
+  }
+  function index(l){
+    const t=copy[l];
+    // An empty notebook has nothing to search.
+    const find=sorted.length?'<label class="find"><svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="7"/><path d="M14 14L21 21"/></svg><input id="searchNotes" type="search" autocomplete="off" maxlength="100" value="'+esc(query)+'" placeholder="'+t[4]+'" aria-label="'+t[4]+'"></label><div class="findFilters"><button data-clear="1">'+t[0]+'</button><button data-today="1">'+t[1]+'</button></div>':'';
+    return '<article class="journal"><div class="journalHead"><div class="journalName"><h1>'+t[14]+'</h1>'+find+'</div><section class="calendar" aria-label="'+label(month,l)+'">'+calendar(l)+'</section></div><div class="entries" aria-live="polite">'+listings(l)+'</div></article>';
+  }
+  function bind(root,getLang){
+    root.addEventListener('input',e=>{
+      if(e.target.id!=='searchNotes')return;
+      query=e.target.value;limit=10;
+      root.querySelector('.entries').innerHTML=listings(getLang());
+    });
+    root.addEventListener('click',e=>{
+      const btn=e.target.closest('button');
+      if(!btn||!btn.closest('.journal'))return;
+      const a=btn.dataset,l=getLang();let more=false;
+      if(a.move){
+        const [y,m]=month.split('-').map(Number);
+        month=key(new Date(y,m-1+Number(a.move),1)).slice(0,7);filter=month;
+      }else if(a.day)filter=filter===a.day?'':a.day;
+      else if(a.month)filter=filter===month?'':month;
+      else if(a.today){filter=today;month=today.slice(0,7);}
+      else if(a.clear){query=filter='';month=(sorted[0]?.date||today).slice(0,7);}
+      else if(a.more){limit+=10;more=true;}
+      else return;
+      if(!more)limit=10;
+      const target=['day','move','month'].find(k=>a[k]);
+      const box=root.querySelector('#searchNotes');if(box)box.value=query;
+      const cal=root.querySelector('.calendar');
+      cal.innerHTML=calendar(l);cal.setAttribute('aria-label',label(month,l));
+      root.querySelector('.entries').innerHTML=listings(l);
+      if(target)cal.querySelector('[data-'+target+'="'+a[target]+'"]')?.focus({preventScroll:true});
+    });
+  }
+  // The same Chinese text always yields the same drawing, even in English view.
+  function art(p,mini=false){
+    const text=p.paragraphs.map(a=>a[1]).join('。');
+    const parts=text.split(/[。，、？！；：\n…]+/).filter(Boolean);
+    const len=parts.map(s=>Array.from(s).length);if(!len.length)len.push(1);
+    const seed=Array.from(text).reduce((s,ch,i)=>(s+(i+1)*ch.codePointAt(0))%8191,0)/8191;
+    const form=p.visual?.form||['leaf','orbit','thread'][Math.floor(3*seed)];
+    const colour={leaf:'#966506',thread:'#192fa1',orbit:'#bd361c'}[form]||'#192fa1';
+    const lines=mini?12:Math.min(80,28+len.length*2);
+    let d='';
+    const n=x=>Number(x.toFixed(2));
+    if(form==='orbit'){
+      const count=Math.min(42,Math.max(1,text.split(/[。？！]+/).filter(Boolean).length));
+      for(let i=0;i<count;i++){
+        const theta=(i-(count-1)/2)*Math.min(9,42/count);
+        const a=136+((len[i%len.length]*11)%110);
+        d+='<ellipse cx="360" cy="154" rx="'+a+'" ry="'+(24+64*seed+i*2)+'" transform="rotate('+n(theta)+' 360 154)"/>';
+      }
+      d+='<circle cx="'+n(325+seed*60)+'" cy="151" r="9" fill="currentColor"/>';
+    }else{
+      const weights=Array.from({length:lines},(_,i)=>Math.min(25,len[i%len.length])+3);
+      const total=weights.reduce((s,v)=>s+v,0);let progress=0;
+      for(let i=0;i<lines;i++){
+        const u=progress/total;progress+=weights[i];
+        const angle=u*6.28+seed*4;
+        let path='';
+        if(form==='leaf'){
+          const x=n(98+510*u),y=n(184+48*Math.sin(u*5+seed));
+          path='M'+x+' '+y+' C'+n(x-145*u)+' '+n(15+Math.cos(angle)*38)+' '+n(335+184*Math.sin(angle))+' '+n(25+80*u)+' '+n(349+68*u)+' 270 Q'+n(488+116*u)+' '+n(143+80*u)+' '+x+' '+y;
+        }else{
+          for(let j=0;j<=96;j++){
+            const a=j*Math.PI/48,r=1+.22*Math.cos(a*3+angle);
+            const x=360+236*Math.cos(a)*r+44*Math.sin(2*a+seed*6);
+            const y=152+80*Math.sin(2*a+angle*.24)+31*Math.cos(a*3+angle);
+            path+=(j?'L':'M')+n(x)+' '+n(y);
+          }
+        }
+        d+='<path d="'+path+'"/>';
+      }
+    }
+    return '<svg viewBox="0 0 720 306" aria-hidden="true" color="'+colour+'" fill="none" stroke="currentColor" stroke-width="'+(mini?3.4:1.16)+'" stroke-linejoin="round">'+d+'</svg>';
+  }
+  function article(p,l){
+    const t=copy[l],badge=p.sample?t[7]:p.draft?t[17]:'';
+    let html='<article class="reader noteStory"><div class="pageTitle"><a class="return" href="#notes">← '+t[12]+'</a><h1>'+loc(p.title,l)+'</h1><p class="meta"><time datetime="'+p.date+'">'+dateLabel(p.date,l)+'</time>'+(badge?' · '+badge:'')+'</p></div>';
+    const after=n=>{
+      const photos=(p.photos||[]).filter(x=>x.after===n);
+      let out='';
+      const sizes='(max-width: 635px) 72vw, '+(photos.length>1?'min(46vw, 500px)':'min(92vw, 1000px)');
+      if(photos.length)out+='<div class="photoSet '+(photos.length>1?'paired':'')+'">'+photos.map(f=>'<figure class="plate"><button aria-label="'+t[15]+'" type="button" class="zoom"><img loading="lazy"'+picture(f.src,sizes)+' alt="'+loc(f.alt,l)+'"><span aria-hidden="true">＋</span></button>'+(f.caption?'<figcaption class="credit">'+loc(f.caption,l)+'</figcaption>':'')+'</figure>').join('')+'</div>';
+      if(p.visual!==false&&!photos.length&&n===(p.visual?.after??1)&&(!p.photos?.length||p.visual?.after!==undefined)){
+        out+='<figure class="writingArt">'+art(p)+'<figcaption>'+loc(p.visual?.label||t[10],l)+'</figcaption></figure>';
+      }
+      return out;
+    };
+    html+=after(0);
+    p.paragraphs.forEach((para,i)=>{html+='<p class="writing">'+loc(para,l)+'</p>'+after(i+1);});
+    if(p.verbatim)html+='<blockquote><small>'+t[18]+'</small>'+loc(p.verbatim,l)+'</blockquote>';
+    if(p.reflection?.length)html+='<details class="annotation"><summary>'+t[8]+'</summary><small>'+t[9]+'</small>'+p.reflection.map(s=>'<p>'+loc(s,l)+'</p>').join('')+'</details>';
+    const next=sorted[(sorted.indexOf(sorted.find(n=>n.id===p.id))+1)%sorted.length];
+    html+='<nav class="after"><a href="#notes">← '+t[12]+'</a>'+(next&&next.id!==p.id?'<a href="#notes/'+next.id+'/read">'+loc(next.title,l)+' →</a>':'')+'</nav></article>';
+    return html;
+  }
+  return {article,index,bind,art,dateLabel,match};
+})();
 'use strict';
 const {ids,classes,tones,enText,zhText,verses,parseRoute,esc,pick,assetURL,picture}=window.Chang;
 const $=sel=>document.querySelector(sel), all=sel=>Array.from(document.querySelectorAll(sel));
@@ -588,6 +745,7 @@ function render(reset=false,freshHome=false,languageOnly=false){
   c=lang==='zh'?zhText:enText;
   document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
   document.body.classList.toggle('inner',name!=='home');
+  document.body.classList.toggle('journaling',name==='notes'&&!full);
   home.hidden=name!=='home';inside.hidden=!home.hidden;
   $('.jump').hidden=!home.hidden;
   $('.jump').setAttribute('aria-label',c.sections);
@@ -595,8 +753,10 @@ function render(reset=false,freshHome=false,languageOnly=false){
   $('.brand').setAttribute('aria-label','Chang · '+c.home);
   const entry=window.Chang[name]?.items?.[item];
   document.title='Chang — '+(full&&entry?pick(entry.title,lang):j>=0?c.labels[j]:name==='home'?c.labels.join(' · '):c[name]);
-  for(const key of ['about']){
-    const link=$('#'+key+'Link');link.title=c[key];link.setAttribute('aria-label',c[key]);
+  for(const key of ['notes','about']){
+    const link=$('#'+key+'Link');
+    if(!link)continue; // During an update an older page can meet this script.
+    link.title=c[key];link.setAttribute('aria-label',c[key]);
     if(name===key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   $('.jump').innerHTML=c.labels.map((s,i)=>'<a href="#'+ids[i]+'"'+mark(i===j)+'>'+s+'</a>').join('');
@@ -617,6 +777,7 @@ function render(reset=false,freshHome=false,languageOnly=false){
     if(!languageOnly)activate(current,false);
   }
   else if(name==='about')inside.innerHTML=about();
+  else if(name==='notes')inside.innerHTML=full?window.Chang.journal.article(entry,lang):window.Chang.journal.index(lang);
   else inside.innerHTML=full?article(name,j,item):section(name,j);
   if(reset){
     let target;
@@ -631,6 +792,7 @@ function render(reset=false,freshHome=false,languageOnly=false){
   showQuote();
   if(!home.hidden)touchArea();
 }
+window.Chang.journal.bind(inside,()=>lang);
 $('#language').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';render(false,false,true);});
 $('.brand').addEventListener('click',e=>{
   if(activePage!=='home'||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
