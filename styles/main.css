@@ -89,7 +89,9 @@ html:has(body.inner){background:#faf9f5}
 .meta{font:400 clamp(14px,1.12vw,23px)/1.5 var(--sans);color:#66655e;margin-bottom:1em}
 
 figure{margin:0;min-width:0}
-figure img{width:100%;aspect-ratio:1.43;object-fit:cover;display:block}
+figure img{width:100%;object-fit:cover;display:block}
+/* A picture that states its size keeps its own proportions, and its place while it loads. */
+figure img:where(:not([width])){aspect-ratio:1.43}
 figcaption{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2.1em;margin-top:min(2.55vw,56px);line-height:1.42;font-size:clamp(17px,1.55vw,33px);letter-spacing:-.014em}
 figcaption small{color:#67675f}
 figcaption .meta{display:block;margin:1em 0 0;font-size:.63em;color:#6a685f;letter-spacing:.01em}
@@ -127,7 +129,7 @@ figcaption .meta{display:block;margin:1em 0 0;font-size:.63em;color:#6a685f;lett
 
  .detail{display:contents}#inside{display:flex;justify-content:flex-start}
  .large{font-size:clamp(51px,14vw,90px);margin:28px 0 0}.blurb,:lang(zh) .blurb{font-size:clamp(16px,3.95vw,23px);margin:19px 0 22px;line-height:1.45}
- figure img{aspect-ratio:1.74}figcaption,:lang(zh) figcaption{font-size:16px;gap:16px;margin-top:20px}
+ figure img:where(:not([width])){aspect-ratio:1.74}figcaption,:lang(zh) figcaption{font-size:16px;gap:16px;margin-top:20px}
  .extra{display:flex;flex-direction:column;align-items:stretch;gap:2em;padding-top:26px}.extra h1{font-size:clamp(50px,13vw,95px)}.extra img{aspect-ratio:1.2}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -137,7 +139,7 @@ figcaption .meta{display:block;margin:1em 0 0;font-size:.63em;color:#6a685f;lett
 .plate{position:relative}
 .plate .credit,figcaption.credit{display:block;margin:8px 0 0;font:400 clamp(11px,.9vw,18px)/1.3 var(--sans);color:#69675f;text-align:right;letter-spacing:.02em}
 .zoom{display:block;position:relative;cursor:zoom-in;width:100%;overflow:hidden}
-.zoom img{aspect-ratio:1.55;object-fit:cover}
+.zoom img{object-fit:cover}.zoom img:where(:not([width])){aspect-ratio:1.55}
 .zoom span,.dismiss{position:absolute;right:14px;top:14px;border-radius:50%;font:300 21px/38px var(--sans);width:38px;height:38px;background:#faf9f5ed;color:var(--ink)}
 .zoom span{opacity:0;transition:opacity .25s}
 .zoom:is(:hover,:focus-visible) span{opacity:1}
@@ -149,7 +151,8 @@ figcaption .meta{display:block;margin:1em 0 0;font-size:.63em;color:#6a685f;lett
 :lang(zh) .reader h1{letter-spacing:-.025em;line-height:1.3;font-size:clamp(40px,5.5vw,110px)}
 .reader .lead{font:400 clamp(23px,2.15vw,45px)/1.38 var(--serif);max-width:43ch;letter-spacing:-.016em;margin:1.4em 0}
 :lang(zh) .reader .lead{max-width:23em;letter-spacing:.03em;line-height:1.55}
-.reader .plate img{aspect-ratio:auto;max-height:82svh;object-fit:contain}
+.reader .plate img{max-height:82svh;object-fit:contain}.reader .plate img:where(:not([width])){aspect-ratio:auto}.plate img[width]{height:auto}
+.plate.small{width:min(100%,380px);margin-inline:auto}.plate.small .credit{text-align:center}
 .reader video{width:100%;max-height:82svh;display:block;background:#181818}
 .reader figure+figure{margin-top:2.2em}
 .prose{font:400 clamp(18px,1.45vw,27px)/1.65 var(--sans);width:min(100%,64ch);margin:2.6em auto;letter-spacing:-.01em}
@@ -232,15 +235,30 @@ body.journaling #inside{justify-content:flex-start}
 :lang(zh) .entryRow h2{letter-spacing:0;font-size:clamp(27px,2.55vw,58px)}
 .noteStory blockquote{border-left:1px solid #9f9f97;padding:0 0 0 1.35em;color:#53534e}
 .noteStory blockquote small,.annotation small{display:block;font:400 14px/1.5 var(--sans);color:#6a675f;margin-bottom:1em}
+.noteStory .writing{text-wrap:pretty}
+.noteStory .zoom span{top:auto;bottom:12px}
 .writingArt{margin:2.2em auto;max-width:810px;text-align:center}
 .writingArt svg{width:100%;display:block}
 .writingArt figcaption{display:block;font:400 14px/1.55 var(--sans);color:#625f55;letter-spacing:0;text-align:center;margin:7px 0}
 .photoSet{margin:2em auto}.photoSet.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:1.2em}.photoSet figure+figure{margin:0}
-.annotation{border-block:1px solid #28282845;margin-top:3.2em;padding:1.1em 0;font:400 clamp(17px,1.25vw,22px)/1.7 var(--sans);letter-spacing:0}
-.annotation summary{cursor:pointer;display:flex;justify-content:space-between;color:var(--blue);list-style:none}
-.annotation summary::-webkit-details-marker{display:none}
-.annotation summary::after{content:"+"}.annotation[open] summary::after{content:"−"}
-.annotation small,.annotation p{margin:1.1em 0 .35em}
+/* A longer note may have parts, a line to dwell on and a reading list. What AI remarks stands apart from it. */
+.noteStory :is(.part,.book),.sources{width:min(100%,740px);margin-inline:auto;overflow-wrap:anywhere}
+.noteStory .part{margin-top:2.05em;border-top:1px solid #28282845;padding-top:.8em;font:400 clamp(28px,2.6vw,46px)/1.25 var(--serif);letter-spacing:-.03em;text-wrap:balance}
+:lang(zh) .noteStory .part{font-size:clamp(25px,2.25vw,40px);letter-spacing:.01em}
+.noteStory .book{margin-top:.55em;font:400 clamp(14px,1.06vw,19px)/1.55 var(--sans);color:var(--blue)}
+.noteStory .pull,:lang(zh) .noteStory .pull{border-left:3px solid var(--red);padding-left:.9em;margin-block:1.5em;color:var(--blue);font-size:clamp(25px,2.2vw,38px);line-height:1.42;text-wrap:pretty}
+:lang(zh) .noteStory .pull{font-size:clamp(21px,1.85vw,32px);line-height:1.75}
+.annotation{margin-top:3.4em;padding:clamp(20px,1.9vw,34px) clamp(18px,2.2vw,40px) clamp(22px,2.1vw,38px);background:#f1ebdd;border-top:2px solid var(--red);font:400 clamp(16px,1.18vw,21px)/1.7 var(--sans);letter-spacing:0;overflow-wrap:anywhere}
+.annotation small{margin:0;color:#a5271b;font-weight:600;letter-spacing:.05em}
+.annotation h2{margin-top:.35em;font:400 clamp(23px,1.95vw,34px)/1.35 var(--serif);letter-spacing:-.015em}
+:lang(zh) .annotation h2{letter-spacing:.01em}
+.annotation p{margin-top:1em}
+.sources{margin-top:clamp(40px,3.6vw,64px)}
+.sources h2{font:400 clamp(21px,1.75vw,31px)/1.4 var(--serif);margin-bottom:.65em}
+.sources ul{list-style:none}
+.sources li{border-top:1px solid #28282833;padding:1em 0}
+.sources a{color:var(--blue);font:400 clamp(18px,1.4vw,25px)/1.4 var(--serif);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.sources p{margin-top:.35em;font:400 clamp(14px,1.05vw,18px)/1.6 var(--sans);color:#5b594f}
 .noteStory .after{font-size:clamp(15px,1.2vw,22px);margin-top:4em}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .journalHead{display:block;margin:1.65em 0 2.6em}.journalName{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1em;margin:0 0 1em;padding:0}.journalName h1,:lang(zh) .journalName h1{font-size:clamp(44px,12.5vw,76px);margin:0 0 0 -.035em}.find{width:100%;margin:0;gap:8px}.find input{width:100%;padding:6px 0}
