@@ -189,21 +189,91 @@ figcaption .meta{display:block;margin:1em 0 0;font-size:.63em;color:#6a685f;lett
  .role{justify-content:space-between}
  .titles{padding-left:.25vw}
 }
+/* Notes is a calendar followed by an archive. */
+body.journaling #inside{justify-content:flex-start}
+.journalHead{display:grid;grid-template-columns:1fr minmax(390px,51%);gap:7%;align-items:stretch;margin:clamp(36px,4.4vw,88px) 0 clamp(40px,4.5vw,88px)}
+.journalName{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:10px}
+.journalName h1{margin:0 0 .55em -.04em;font:400 clamp(76px,9.1vw,195px)/.98 var(--serif);letter-spacing:-.066em}
+:lang(zh) .journalName h1{font-size:clamp(58px,6.8vw,135px);letter-spacing:-.02em}
+.find{margin-top:auto;display:flex;width:min(100%,28vw);gap:12px;align-items:center;border-bottom:1px solid #aca99e;color:#55554f}
+.find:focus-within{color:var(--blue);border-color:currentColor}
+.find input{background:transparent;color:var(--ink);padding:12px 0;outline:none;border:0;flex:1;min-width:0;font:400 clamp(16px,1.28vw,26px)/1.4 var(--sans);border-radius:0}
+.findFilters{display:flex;gap:1.8em;color:#54544d;margin-top:15px;font-size:clamp(14px,1.06vw,24px)}
+.findFilters button:hover,.journalLabel button:hover,.more:hover{color:var(--blue)}
+.calTop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2223;padding-bottom:.6em}
+.calTop button{font:400 clamp(24px,2.1vw,42px)/1.25 var(--serif);padding:3px 10px}
+.calTop .month{letter-spacing:-.03em}
+.days{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;padding-top:9px;row-gap:3px;font-variant-numeric:tabular-nums}
+.days span{color:#717168;font-size:clamp(12px,1.05vw,21px);line-height:2.5}
+.day{width:clamp(35px,3.1vw,62px);aspect-ratio:1;position:relative;display:grid;place-content:center;font-size:clamp(15px,1.25vw,26px);letter-spacing:-.045em;border-radius:50%;color:#55554e}
+.day.today{box-shadow:inset 0 0 0 1px #80807599}
+.day.written{color:var(--blue);font-weight:600}
+.day.written::after{content:"";position:absolute;bottom:9%;width:4px;height:4px;left:calc(50% - 2px);background:currentColor;border-radius:50%}
+.day:hover{background:#e5e6ed}
+.day[aria-pressed=true]{color:white;background:var(--blue)}
+.calTop button:is(:hover,[aria-pressed=true]){color:var(--blue)}
+.journalLabel{display:flex;justify-content:space-between;gap:1em;overflow-wrap:anywhere;color:#626258;font-size:clamp(14px,1.15vw,22px);padding-bottom:1em;border-bottom:1px solid #2229}
+.journalLabel button{white-space:nowrap}
+.entryRow{display:grid;grid-template-columns:17% 1fr 18% 2.5%;gap:3%;align-items:center;padding:2.4vw 0;border-bottom:1px solid #2020183a}
+.entryRow time{color:#615f57;font-size:clamp(14px,1.16vw,22px);align-self:start;padding-top:.5em}
+.entryRow h2{overflow-wrap:anywhere;font:400 clamp(31px,3.1vw,68px)/1.15 var(--serif);letter-spacing:-.045em}
+.entryRow p{font-size:clamp(16px,1.25vw,26px);color:#52524c;line-height:1.5;margin-top:.7em}
+.entryRow small{display:inline-block;margin-top:1em;color:#846017;font-size:clamp(12px,1vw,20px)}
+.entryRow img,.thumb svg{width:100%;display:block}
+.entryRow img{height:7.5vw;object-fit:cover}
+.entryRow .entryArrow{font:400 2vw/1 var(--sans);justify-self:end}
+.entryRow:hover h2,.entryRow:hover .entryArrow,.return:hover,.after a:hover{color:var(--blue)}
+.empty,.more{font-size:18px;color:#625f55;margin:2.4em 0}
+.noteStory{max-width:1000px}
+.noteStory .pageTitle{padding-bottom:1.8em}
+.noteStory h1{font-size:clamp(47px,5.75vw,110px)}
+.noteStory .writing,.noteStory blockquote,.annotation{width:min(100%,740px);margin:1.28em auto;font:400 clamp(21px,1.85vw,31px)/1.58 var(--serif);letter-spacing:-.012em}
+:lang(zh) .noteStory .writing,:lang(zh) .noteStory blockquote{font-size:clamp(18px,1.52vw,25px);line-height:2;letter-spacing:.024em}
+:lang(zh) .entryRow h2{letter-spacing:0;font-size:clamp(27px,2.55vw,58px)}
+.noteStory blockquote{border-left:1px solid #9f9f97;padding:0 0 0 1.35em;color:#53534e}
+.noteStory blockquote small,.annotation small{display:block;font:400 14px/1.5 var(--sans);color:#6a675f;margin-bottom:1em}
+.writingArt{margin:2.2em auto;max-width:810px;text-align:center}
+.writingArt svg{width:100%;display:block}
+.writingArt figcaption{display:block;font:400 14px/1.55 var(--sans);color:#625f55;letter-spacing:0;text-align:center;margin:7px 0}
+.photoSet{margin:2em auto}.photoSet.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:1.2em}.photoSet figure+figure{margin:0}
+.annotation{border-block:1px solid #28282845;margin-top:3.2em;padding:1.1em 0;font:400 clamp(17px,1.25vw,22px)/1.7 var(--sans);letter-spacing:0}
+.annotation summary{cursor:pointer;display:flex;justify-content:space-between;color:var(--blue);list-style:none}
+.annotation summary::-webkit-details-marker{display:none}
+.annotation summary::after{content:"+"}.annotation[open] summary::after{content:"−"}
+.annotation small,.annotation p{margin:1.1em 0 .35em}
+.noteStory .after{font-size:clamp(15px,1.2vw,22px);margin-top:4em}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .journalHead{display:block;margin:1.65em 0 2.6em}.journalName{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1em;margin:0 0 1em;padding:0}.journalName h1,:lang(zh) .journalName h1{font-size:clamp(44px,12.5vw,76px);margin:0 0 0 -.035em}.find{width:100%;margin:0;gap:8px}.find input{width:100%;padding:6px 0}
+ .findFilters{grid-column:1/-1;margin:0;font-size:14px}
+ .findFilters button{min-height:32px}.days{row-gap:4px}.day{width:min(10vw,45px)}
+ .entryRow{grid-template-columns:1fr 23%;gap:8px 12px;padding:1.5em 0}.entryRow time{grid-column:1/-1;font-size:13px}.entryRow .entryArrow{display:none}
+ .entryRow h2,:lang(zh) .entryRow h2{font-size:clamp(24px,6vw,40px)}.entryRow p{font-size:15px}.entryRow img{height:16vw}
+ .entryRow .thumb svg{width:119%;margin-left:-10%}
+ .noteStory .pageTitle{padding-bottom:0}.noteStory h1{font-size:clamp(42px,10vw,73px);line-height:1.08}
+ .writingArt{margin:1.35rem 0}.writingArt figcaption{font-size:12px}
+ .photoSet.paired{grid-template-columns:1fr}.noteStory .after{flex-wrap:wrap}
+}
+
 /* Keep content columns shrinkable and actions reachable on narrow screens. */
-.article,.extra>div,.pageTitle,.reader,.detail{min-width:0}
-.reader .prose,.blurb,.reader .lead,.after a,.credit{overflow-wrap:anywhere}
-.after a{min-height:38px;display:inline-flex;align-items:center}
+.journalName,.journalHead>*,.entryRow>div,.article,.extra>div,.pageTitle,.reader,.detail{min-width:0}
+.noteStory .writing,.reader .prose,.entryRow p,.blurb,.reader .lead,.after a,.credit{overflow-wrap:anywhere}
+.after a,.findFilters button,.journalLabel button{min-height:38px;display:inline-flex;align-items:center}
 input[type="search"]{min-width:0}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .mast{min-height:44px}
  .shell{padding-top:max(clamp(18px,3.6svh,40px),env(safe-area-inset-top,0px))}
  .role{min-height:47px}
+ .entryRow>div{overflow-wrap:anywhere}
 
  #line{text-wrap:balance}
  .reader .after{gap:14px;flex-wrap:wrap}
 }
 @media(max-width:355px){
+ .entryRow{grid-template-columns:1fr}
+ .entryRow .thumb,.entryRow img{display:none}
+ .journalName{gap:.65em}
  .role{font-size:13.6vw}
+ .journalHead{margin-top:1.45em}
  .jump{letter-spacing:-.018em}
 }
 
