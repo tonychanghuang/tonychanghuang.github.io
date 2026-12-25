@@ -448,6 +448,24 @@ window.Chang.notes = {
           }
         ]
       }
+    },
+    {
+      id: 'technology-in-design-education',
+      date: '2026-12-25',
+      author: 'Chang Huang',
+      title: ['Thinking about Technology in Design Education', '设计教育的技术思考'],
+      summary: ['Technology is an extension of the human body.', '技术本身是人的身体的一种延展、伸展。'],
+      paragraphs: [
+        ['On bringing technology into education, I think technology itself is a kind of extension, a stretching out, of the human body. It’s part of the body, right? So I think technology is still very necessary. But more than that, what we really need to evaluate is whether the technology people develop can truly become hands and feet, and grow out from there to do things as naturally as an arm moves its own fingers, right?',
+         '关于教育的技术化思考，我觉得技术本身是人的身体的一种延展、伸展，是 part of the body，对吧？所以我觉得技术还是非常有必要的。但更多的，其实是要去评估人开发的技术，是否真的能变成手和脚，衍生出来去做一些如臂使指的事情，right？']
+      ],
+      reflection: {
+        title: ['Is it still a hand if it decides for itself?', '会自己拿主意的，还算手吗？'],
+        paragraphs: [
+          ['This passage doesn’t stop at whether to use technology. It asks whether the technology has grown onto the body. But hands and feet don’t make up their own minds, and AI does. McLuhan also warned that an extension can numb the ability it extends. Is a tool that makes its own decisions still an extension of the body?',
+           '这段话没有停在“要不要用技术”，而是问技术有没有长到身上。不过手和脚不会自己拿主意，AI 会。麦克卢汉也提醒过，延伸会让原来的能力变麻木。一个会自己做决定的工具，还算身体的延伸吗？']
+        ]
+      }
     }
   ]
 };
