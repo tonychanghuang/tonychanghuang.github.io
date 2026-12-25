@@ -1,0 +1,644 @@
+'use strict';
+window.Chang=(()=>{
+  const ids=['designer','educator','researcher'];
+  const classes=['design','education','research'];
+  const tones=['#bb2b1f','#986600','#1939b0'];
+  const enText={
+    labels:['Designer','Educator','Researcher'],about:'About',home:'Home',
+    pic:'Digital illustration',next:'Next quotation',play:'Resume changing quotations',pause:'Pause changing quotations',touch:'Tap to preview, then tap again or use the arrow to enter.',
+    read:'Read more',back:'Back to',close:'Close',view:'View image',pdf:'Open PDF',pauseMedia:'Pause',sections:'Sections',more:'More',date:'Project status',edition:'Made at'
+  };
+  const zhText={
+    labels:['设计师','教育者','研究者'],about:'关于',home:'首页',
+    pic:'数字插图',next:'换一句',play:'继续自动换句',pause:'暂停自动换句',touch:'轻点预览，再点一次或点箭头进入。',
+    read:'阅读全文',back:'返回',close:'关闭',view:'查看大图',pdf:'打开 PDF',pauseMedia:'暂停',sections:'身份导航',more:'更多页面',date:'项目状态',edition:'生成于'
+  };
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pick=(value,lang)=>Array.isArray(value)?value[lang==='zh'?1:0]:value;
+  function assetURL(url){
+    if(typeof url!=='string'||!/^assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:jpe?g|webp|png|gif|svg|mp4|webm|pdf)$/i.test(url))throw new Error('Invalid media path: '+url);
+    return url;
+  }
+  // Every photo in the three sections has a small and a medium copy beside it, made by tools/images.cjs.
+  // Cards and reading pages load those. The original loads only when a visitor enlarges the picture.
+  const copies=url=>/\.jpe?g$/i.test(url)?['s','m'].map(k=>url.replace(/(\.\w+)$/,'-'+k+'$1')):[];
+  function picture(url,sizes){
+    const [small,medium]=window.changReviewFiles?[]:copies(url).map(assetURL);
+    return ' src="'+assetURL(url)+'"'+(small?' srcset="'+small+' 960w, '+medium+' 1600w" sizes="'+sizes+'"':'');
+  }
+  function parseRoute(hash){
+    const [name,slug,mode]=hash.replace(/^#/,'').split('/');
+    if(name==='about'||name==='home'||!ids.includes(name))return {name:name==='about'?'about':'home',item:0,full:false};
+    const list=window.Chang[name].items;
+    const i=list.findIndex((p,n)=>p.id===slug||String(n+1)===slug);
+    return {name,item:Math.max(0,i),full:i>=0&&mode==='read'};
+  }
+  return {ids,classes,tones,enText,zhText,esc,pick,assetURL,copies,picture,parseRoute};
+})();
+// One composition per visit. Calendar and local clock values stay in memory.
+function makeEdition(at){
+  const hours=at.getHours(), minutes=at.getMinutes(), seconds=at.getSeconds(), ms=at.getMilliseconds();
+  const day=Math.floor(at.getTime()/86400000);
+  const fract=x=>x-Math.floor(x);
+  // Read the same instant at three scales so that two consecutive visits can differ.
+  const u=fract((hours+minutes/60)/24+ms*.618034+seconds*.218+day*.4142);
+  const v=fract(minutes/60+seconds*.173205+ms*.414214+day*.618);
+  const w=fract(seconds/60+ms*.236068+hours*.071+day*.127);
+  const pick=(i)=>fract((i+1)*u+(i*i+1)*v+(i*3+2)*w);
+  return {
+    stamp:at.getTime(),cover:Math.floor(pick(24)*3),
+    // The seven typefaces in a new order. Chang and the three titles are dealt one each.
+    faces:[0,1,2,3,4,5,6].map(n=>[pick(27+n),n]).sort((a,b)=>a[0]-b[0]).map(pair=>pair[1]),
+    clock:at.toTimeString().slice(0,8)+'.'+String(ms).padStart(3,'0'),
+    band:{twist:[1,1.5,1.5,2][Math.floor(u*4)],delta:pick(4)*2.5-1.1,
+          tilt:pick(5)*1.06-.48,peak:pick(2)*2.3-1.34,radius:89+pick(6)*35,lean:56*pick(7)-28,threads:55+2*Math.floor(pick(3)*9)},
+    book:{leaves:22+Math.floor(14*v),reach:2*pick(8)-1,lean:pick(9)*2-1,
+          curl:pick(10)*2-1,bow:pick(13)*2-1,expo:.86+pick(11)*.66,spread:pick(12)*2-1},
+    mesh:{cycles:3.9+w*1.46,phase:pick(16)*1.75-.14,drift:pick(14)*2-1,depth:.178+pick(15)*.101,offset:pick(18)*.42-.21,
+          side:pick(17)*.40-.28,lean:pick(20)*2-1,tilt:pick(19)*2-1}
+  };
+}
+let edition=makeEdition(new Date());
+function renewEdition(){
+  // Even quick re-entries on a coarse system clock receive a fresh composition.
+  edition=makeEdition(new Date(Math.max(Date.now(),edition.stamp+1)));
+}
+// Project only the outermost animated points back into the available space.
+// The centre follows the hand freely and there is no abrupt clipping at the edges.
+function softEdges(frame){
+  if(!frame)return (x,y)=>[x,y];
+  const [sx,sy,ox,oy]=frame;
+  function squeeze(p,mid,start,margin){
+    const q=p-mid,amount=Math.abs(q)-start;
+    if(amount<=0)return p;
+    return mid+Math.sign(q)*(start+margin*Math.tanh(amount/margin));
+  }
+  return (x,y)=>[(squeeze(x*sx+ox,450,397,45)-ox)/sx,(squeeze(y*sy+oy,300,237,48)-oy)/sy];
+}
+function designerArt(t, strength, mx, my, frame) {
+  const limit=softEdges(frame);
+  const P=edition.band;
+  const { sin, cos, PI } = Math;
+  const bend = strength * (.45 * sin(t * 1.32) + .55 * mx);
+  const rise = strength * (28 * cos(t * 1.44) + 32 * my);
+  const N = 128, K = P.threads;
+  let first = '', second = '';
+  const rows = [];
+  const X = 450 + 32 * bend, Y = 300 + .53 * rise - 9 * bend;
+  const sx = 1.058, sy = .935 - .024 * strength;
+  for (let i = 0; i < N; i++) {
+    const a = i * PI * 2 / N;
+    const phase = P.twist * a + P.delta + bend + .22 * sin(2*a+.3);
+    const x = 450 + 266 * cos(a) + 42 * sin(2*a+.6) + rise * .56 * sin(3*a);
+    const y = 300 + (147+P.lean*.3) * sin(a) - (49+P.lean) * cos(a) + 51 * sin(3*a+P.peak) + 25 * sin(2*a+.48) + rise * sin(2*a);
+    const w = P.radius + 15 * sin(2*a+1.8) + strength * 19 * cos(3*a - 1.56*t);
+    const dx = w * (cos(a)*cos(phase) + .13 * sin(phase));
+    const dy = w * (.62*sin(a)*cos(phase) + .94*sin(phase));
+    rows.push([X + sx * (x - 493), Y + sy * (y - 295), sx * dx, sy * dy, sx * cos(a+1.2), sy * sin(a+.23)]);
+  }
+  const ct=cos(P.tilt*.62),st=sin(P.tilt*.62);
+  for (let j = 0; j < K; j++) {
+    const f = j * 2 / (K-1) - 1, arc = (1-f*f)*19;
+    let path = 'M';
+    for (let i = 0; i <= N; i++) {
+      const [x,y,dx,dy,n,m] = rows[i % N];
+      const s = i === N && P.twist%1 ? -f : f;
+      const rx=x+dx*s+arc*n-450, ry=y+dy*s+arc*m-300;
+      const [a1,b1]=limit(450+ct*rx-st*ry,300+st*rx+ct*ry);
+      path += a1.toFixed(1)+','+b1.toFixed(1)+' ';
+    }
+    if (j%2) second += path;
+    else first += path;
+  }
+  return [first, second];
+}
+function educatorArt(t, strength, mx, my, frame) {
+  const limit=softEdges(frame);
+  const P=edition.book;
+  const ink = ['', ''];
+  const pt = (x,y) => {const [a,b]=limit(x,y);return a.toFixed(1)+' '+b.toFixed(1)+' ';};
+  const curve = p => 'M' + pt(p[0],p[1]) + 'C' + pt(p[2],p[3]) + pt(p[4],p[5]) + pt(p[6],p[7]);
+  for (const side of [-1, 1]) {
+    const right = side > 0;
+    const count = P.leaves+(right?4:-1);
+    // u selects a leaf from the stack, z follows its spine towards the reader.
+    function leaf(u, z) {
+      const lift = strength * (1.12 + .74*Math.sin(t*1.56 - 3.8*u + side*.8) + .59*side*mx - .32*my);
+      const w = u + lift*(u*.06 + .11*Math.sin(3*u)) + side*(z-.5)*.12*u;
+      const x = 390 + 102*z+P.lean*(.5-z)*135, y = 301 + 219*z - (35+19*P.bow)*u+P.curl*21*Math.sin(u*4+1);
+      const span = (right ? 355-36*P.lean : 328+34*P.lean) + 26*u - (right ? 146 : 149)*(1+.33*P.spread+.16*P.curl*side)*w*w - 14*z*side;
+      const rise = (right ? 59 : 29) + (right ? 149 : 137)*(1+.30*P.reach*side+.21*P.bow)*w*w;
+      const bow = Math.sin(z*Math.PI)*(1+P.curl*.6);
+      const a = (right ? 177 : 162) - 96*w + 33*bow + strength*34*Math.sin(t*1.53-4*u+side);
+      const b = (right ? 122+P.curl*34 : 90+P.bow*35) + (right ? 79 : 96)*w - 21*bow;
+      const d = right ? 250 - 34*w : Math.min(232 - 34*w, span - 12);
+      const e = (right ? 115 : 81) + (right ? 49 : 110)*w;
+      return [x,y, x+side*a,y-b, x+side*d,y-e, x+side*span,y-rise];
+    }
+    for (let i=0; i<=count; i++) {
+      const u = (i/count)**P.expo;
+      const back = leaf(u,0), front = leaf(u,1), mid = leaf(u,.5);
+      ink[i%4 ? 1 : 0] += curve(front);
+      ink[1] += curve(back);
+      // The two free corners follow quadratic arcs as the paper twists.
+      const ex = (4*mid[6] - back[6] - front[6])/3;
+      const ey = (4*mid[7] - back[7] - front[7])/3;
+      ink[1] += curve([back[6],back[7], ex+back[6]/3,ey+back[7]/3,
+                       ex+front[6]/3,ey+front[7]/3, front[6],front[7]]);
+      if (i>0 && i<count) ink[1] += curve(leaf(1,(i/count)**.78));
+    }
+  }
+  return ink;
+}
+function researcherArt(t, strength, mx, my, frame) {
+  const limit=softEdges(frame);
+  const P=edition.mesh;
+  const {sin,cos,exp}=Math;
+  const cx=P.offset*(1-strength)+strength*(.77*Math.tanh(1.58*mx)+.11*sin(t*1.13));
+  const cy=P.side*(1-strength)+strength*(.71*Math.tanh(2.2*my-.21*mx)+.12*cos(t*.96));
+  let warp="",weft="";
+  const phase=strength*(.81*sin(1.18*t)+mx*.32);
+  function vertex(u,v){
+    const a=u-cx,b=v-cy;
+    const squeeze=.31*exp(-a*a*12.31-b*b*4);
+    u-=squeeze*a; v-=squeeze*b;
+    const x=.522+(.389+.028*v)*u-(.087+P.tilt*.046)*v+.012*sin(3.7*v+2*u+phase)-.009*v*v;
+    let z=.094*cos(P.cycles*(u+(.24+.1*P.lean)*v)+P.phase+phase)+.065*sin((3.02+P.lean*.59)*u-1.9*v+P.drift*.7-.44*phase)+.035*(u-v)+.026*u*u+.024*cos(3.8*v+u)+.026*u*v*v;
+    const d=(u-cx)*(u-cx)*21.84+(v-cy)*(v-cy)*5.75;
+    z-=(P.depth+strength*(.068+.061*cos(1.91*t)))*exp(-d);
+    z+=strength*(.091*sin(5*u+3*v-t*2.13)*cos(1.8*u-1.6*v)+.038*sin(3.5*Math.sqrt(d+.02)-2.8*t)*exp(-.31*d));
+    const y=.466+.238*v+(.066+P.tilt*.051)*u-z;
+    const [a1,b1]=limit(450+834.3*(x-.5),300+556.2*(y-.485));
+    return a1.toFixed(1)+','+b1.toFixed(1)+' ';
+  }
+  for(let j=0;j<=111;j++){
+    const u=j*2/111-1;warp+='M';
+    for(let i=0;i<=43;i++)warp+=vertex(u,i*2/43-1);
+  }
+  for(let j=0;j<=109;j++){
+    const v=j*2/109-1;weft+='M';
+    for(let i=0;i<=67;i++)weft+=vertex(i*2/67-1,v);
+  }
+  return [warp,weft];
+}
+// Fit once, before animating. The shape can then breathe without camera movement.
+function frameFor(d,i){
+  const nums=(d[0]+d[1]).match(/[-+]?(?:\d*\.)?\d+/g).map(Number);
+  let l=1e5,t=l,r=-l,b=-l;
+  for(let q=0;q<nums.length;q+=2){
+    const x=nums[q],y=nums[q+1];
+    l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+  }
+  const w=[766,782,790][i],h=[467,459,468][i];
+  const sx=w/(r-l),sy=h/(b-t);
+  return [sx,sy,450-(l+r)*sx/2,300-(t+b)*sy/2];
+}
+// Chinese excerpts, source, original English rendering, English credit.
+// An image, a question, a trace of history. Do not turn these into instructions.
+window.Chang.verses = [
+  ['天地有大美而不言。','《莊子·知北遊》','Heaven and earth have great beauty, yet speak no word.','Zhuangzi, Knowledge Wandered North'],
+  ['行到水窮處，坐看雲起時。','王維《終南別業》','I walk to where the stream ends, then sit and watch the clouds arise.','Wang Wei, My Retreat at Mount Zhongnan'],
+  ['人閒桂花落，夜靜春山空。','王維《鳥鳴澗》','At rest, I hear the osmanthus fall. Night is still, the spring hills empty.','Wang Wei, Birdsong Ravine'],
+  ['明月松間照，清泉石上流。','王維《山居秋暝》','Moonlight among the pines, clear water over stone.','Wang Wei, Autumn Evening in the Hills'],
+  ['潮平兩岸闊，風正一帆懸。','王灣《次北固山下》','At full tide the banks draw wide apart. One sail hangs in a fair wind.','Wang Wan, Beneath Mount Beigu'],
+  ['此中有真意，欲辨已忘言。','陶淵明《飲酒》','There is a truth in this. I go to speak, and the words are gone.','Tao Yuanming, Drinking Wine'],
+  ['問君何能爾？心遠地自偏。','陶淵明《飲酒》','How can it be so quiet here? A distant heart makes any place remote.','Tao Yuanming, Drinking Wine'],
+  ['我見青山多嫵媚，料青山見我應如是。','辛棄疾《賀新郎》','How lovely the green hills seem to me. I fancy they see me so.','Xin Qiji, To the Tune of He Xin Lang'],
+  ['寄蜉蝣於天地，渺滄海之一粟。','蘇軾《前赤壁賦》','Mayflies between heaven and earth, a grain of millet on the sea.','Su Shi, The First Ode to the Red Cliff'],
+  ['人生到處知何似，應似飛鴻踏雪泥。','蘇軾《和子由澠池懷舊》','What trace do our travels leave? A wild goose’s print in melting snow.','Su Shi, Remembering Mianchi'],
+  ['不知江月待何人，但見長江送流水。','張若虛《春江花月夜》','Whom does the river moon await? I see only the river flowing on.','Zhang Ruoxu, A Moonlit Night on the Spring River'],
+  ['今人不見古時月，今月曾經照古人。','李白《把酒問月》','We cannot see the moon of old, yet this moon shone on those before us.','Li Bai, Asking the Moon over Wine'],
+  ['山圍故國周遭在，潮打空城寂寞回。','劉禹錫《石頭城》','Hills still ring the old capital. The tide strikes an empty city and withdraws.','Liu Yuxi, Stone City'],
+  ['舊時王謝堂前燕，飛入尋常百姓家。','劉禹錫《烏衣巷》','The swallows of the old great houses now fly beneath humbler eaves.','Liu Yuxi, Black Robe Lane'],
+  ['閣中帝子今何在？檻外長江空自流。','王勃《滕王閣詩》','Where is the prince who kept this hall? Beyond the rail the river flows alone.','Wang Bo, The Pavilion of Prince Teng'],
+  ['青山依舊在，幾度夕陽紅。','楊慎《臨江仙》','The green hills stand as ever. How many sunsets have turned them red?','Yang Shen, To the Tune of Lin Jiang Xian']
+];
+window.Chang.designer = {
+  intro: ['I design objects and installations that respond to a footstep, a hand or a change in touch.', '我做装置和物件，关注它们如何回应一步落脚、一次触碰，以及手上力度的变化。'],
+  heading: ['Selected work', '作品选集'],
+  empty: ['In preparation.', '整理中。'],
+  items: []
+};
+window.Chang.educator = {
+  intro: ['I teach design at the Hubei Institute of Fine Arts.', '我在湖北美术学院教设计。'],
+  heading: ['Teaching projects', '教学项目'],
+  empty: ['In preparation.', '整理中。'],
+  items: []
+};
+window.Chang.researcher = {
+  "intro": [
+    "I study how touch shapes artistic expression when artists work with physical materials and in virtual reality.",
+    "我研究艺术家使用实体材料和在虚拟现实中创作时，触觉如何影响他们的表达。"
+  ],
+  "heading": [
+    "Research projects",
+    "科研项目"
+  ],
+  "items": [
+    {
+      "id": "touch",
+      "title": [
+        "Touch and artistic expression",
+        "触觉与艺术表达"
+      ],
+      "status": [
+        "Doctoral research · In progress",
+        "博士研究 · 在研"
+      ],
+      "image": "assets/researcher/mesh.jpg",
+      "alt": [
+        "A fine cobalt mesh dips into a hollow at its centre.",
+        "钴蓝色的细密网面在中央下陷。"
+      ],
+      "summary": [
+        "How do artists judge the pressure of a mark when the surface beneath their hand disappears?",
+        "当手下的画面不再有可触摸的表面，艺术家如何判断落笔的轻重？"
+      ],
+      "paragraphs": [
+        [
+          "A drawn line records only part of a gesture. I am interested in the pressure, resistance and movement that an artist feels while making that line, and in how those sensations inform the next mark.",
+          "一条线只记录了动作的一部分。我关心的是，画下这条线时，艺术家感受到怎样的压力、阻力与运动，以及这些感觉如何影响下一笔。"
+        ],
+        [
+          "My doctoral research at Winchester School of Art, University of Southampton, asks how artists describe the relationship between these sensations and their expressive intentions.",
+          "我在南安普顿大学温彻斯特艺术学院的博士研究关注艺术家如何描述这些感受与表达意图之间的关系。"
+        ],
+        [
+          "What becomes of a familiar gesture when an artist moves from a physical studio into virtual reality?",
+          "从实体工作室进入虚拟现实，艺术家熟悉的创作手势会发生什么变化？"
+        ],
+        [
+          "Consider the final moment of a stroke. A brush leaves the paper. A hand drawing in the air might pause, turn or release a controller button. What tells the artist that the stroke is finished?",
+          "想象一笔结束的瞬间。毛笔离开纸面，在空中画画的手则可能停住、转向，或松开控制器的按键。艺术家凭什么判断这一笔已经结束？"
+        ],
+        [
+          "I want to understand what artists carry across these settings, which movements they adapt and how they describe those adjustments in their own terms.",
+          "我想了解艺术家在两个环境之间延续了哪些经验，调整了哪些动作，又如何用自己的语言解释这些调整。"
+        ],
+        [
+          "Which sensations would artists want a drawing tool to give back to the hand?",
+          "一支用于虚拟现实创作的画笔，应该把哪些感觉传回艺术家手中？"
+        ],
+        [
+          "A tool might signal contact, suggest resistance or mark a change in texture. Each possibility raises a question about when feedback helps an artist make a decision.",
+          "工具可以提示接触、传递阻力，或表现肌理的变化。每一种可能都引出同一个问题，反馈在什么时候能帮助艺术家作出判断？"
+        ],
+        [
+          "I am particularly interested in moments when an artist wants less feedback. What should a tool leave open to interpretation?",
+          "我尤其好奇，艺术家在什么时刻反而希望减少反馈。一件工具应该为自己的想象留下多少空间？"
+        ]
+      ],
+      "kind": "project",
+      "year": 2026,
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/researcher/transition.svg",
+          "alt": [
+            "Two blue surfaces echo the same gesture at different scales.",
+            "两片蓝色曲面以不同尺度呼应同一动作。"
+          ],
+          "label": [
+            "From the studio to VR",
+            "从工作室到虚拟现实"
+          ]
+        },
+        {
+          "type": "image",
+          "src": "assets/researcher/trace.svg",
+          "alt": [
+            "A group of blue lines loops back across itself.",
+            "一组蓝色曲线折返，彼此交叠。"
+          ],
+          "label": [
+            "Tools for the hand",
+            "手中的工具"
+          ]
+        }
+      ]
+    }
+  ]
+};
+window.Chang.about = {
+  name: 'Chang',
+  bio: [
+    ['I teach design at the Hubei Institute of Fine Arts. I am also a PhD researcher at Winchester School of Art, University of Southampton.', '我在湖北美术学院教设计，也在英国南安普顿大学温彻斯特艺术学院攻读设计学博士。'],
+    ['I am interested in what the body notices before we find words for it. In Forest Carpet, that begins with the sound of a footstep. In my research, it begins with an artist’s hand.', '我好奇的是，在我们找到合适的词去描述一种感受之前，身体已经察觉到了什么。在《森林地毯》里，我从一声脚步开始。在研究里，我从艺术家的手开始。']
+  ],
+  email: ''
+};
+'use strict';
+const {ids,classes,tones,enText,zhText,verses,parseRoute,esc,pick,assetURL,picture}=window.Chang;
+const $=sel=>document.querySelector(sel), all=sel=>Array.from(document.querySelectorAll(sel));
+const home=$('#home'), inside=$('#inside'), routes=all('.role'), art=$('#art');
+const layers=all('.layer'), paths=layers.map(group=>Array.from(group.children));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const generators=[designerArt,educatorArt,researcherArt];
+const resting=[],viewFrames=[];
+let current=edition.cover, lang='en', c=enText, activePage='home';
+let motion=0, speed=0, tx=0,ty=0,px=0,py=0,clock=0,frame=0,previous=0,touchTimer=0,armed=-1;
+function draw(i,d){paths[i][0].setAttribute('d',d[0]);paths[i][1].setAttribute('d',d[1]);}
+// No visit repeats the one before it, not even after a reload. The tab keeps five digits for this,
+// the last cover and the last four faces, and forgets them when it closes.
+let [lastCover=-1,...faces]=recallVisit();
+function recallVisit(){
+  try{const kept=sessionStorage.getItem('visit');return /^[0-2][0-6]{4}$/.test(kept)?[...kept].map(Number):[];}catch{return [];}
+}
+function composeHome(fresh){
+  if(fresh)renewEdition();
+  current=edition.cover;
+  if(current===lastCover)current=(current+1+edition.stamp%2)%3;
+  lastCover=current;
+  // Chang and the three titles wear four different faces, and each word changes its own.
+  const free=[...edition.faces];
+  faces=[0,1,2,3].map(k=>free.splice(free.findIndex(n=>n!==faces[k]),1)[0]);
+  [$('.brand'),...routes].forEach((el,k)=>{el.dataset.face=String(faces[k]);});
+  try{sessionStorage.setItem('visit',[lastCover,...faces].join(''));}catch{}
+  generators.forEach((fn,i)=>{
+    const d=resting[i]=fn(0,0,0,0);
+    const [sx,sy,x,y]=viewFrames[i]=frameFor(d,i);
+    layers[i].setAttribute('transform','matrix('+sx+' 0 0 '+sy+' '+x+' '+y+')');
+    draw(i,d);
+  });
+  art.dataset.edition=edition.clock;
+}
+composeHome(false);
+// Translate the ink within its fixed pointer target. It can pass under the top heading.
+const upright=matchMedia('(orientation: portrait), (max-width: 560px)');
+function drift(amount,x,y,t){
+  const vertical=upright.matches;
+  const dx=amount*((vertical?3.9:5.3)*x+1.1*Math.sin(1.08*t));
+  const dy=amount*(vertical?(5.8+13*y+5.6*Math.sin(t*1.55)):(6.4*y+2.7*Math.sin(1.33*t)));
+  const angle=amount*(x*3.7+Math.sin(t*1.06)*1.95);
+  art.style.setProperty('--dx',dx.toFixed(2)+'%');
+  art.style.setProperty('--dy',dy.toFixed(2)+'%');
+  art.style.setProperty('--turn',angle.toFixed(2)+'deg');
+  art.style.setProperty('--growth',(1+amount*(vertical?.054:.04)).toFixed(3));
+}
+function stopFrame(){
+  if(frame)cancelAnimationFrame(frame);
+  motion=speed=frame=previous=0;px=py=tx=ty=0;drift(0,0,0,0);
+  draw(current,resting[current]);
+}
+function tick(now){
+  frame=0;
+  if(document.hidden||home.hidden||reduced.matches){stopFrame();return;}
+  if(previous && now-previous<16){frame=requestAnimationFrame(tick);return;}
+  let dt=previous?Math.min((now-previous)/1000,.08):.025;previous=now;
+  clock+=dt;
+  px+=(tx-px)*(1-Math.exp(-dt*7.6));py+=(ty-py)*(1-Math.exp(-dt*7.6));
+  motion+=(speed-motion)*(1-Math.exp(-dt*(speed?7.2:3.6)));
+  if(!speed&&motion<.006){stopFrame();return;}
+  drift(motion,px,py,clock);
+  draw(current,generators[current](clock,motion,px,py,viewFrames[current]));
+  frame=requestAnimationFrame(tick);
+}
+function activate(i,run=true){
+  clearTimeout(touchTimer);
+  if(current!==i){
+    current=i;motion=0;px=py=0;clock=0;
+    draw(i,resting[i]);
+  }
+  layers.forEach((el,j)=>el.classList.toggle('current',j===i));
+  routes.forEach((el,j)=>el.dataset.selected=String(j===i));
+
+  speed=run&&!reduced.matches?1:0;
+  if(speed&&!frame&&!home.hidden)frame=requestAnimationFrame(tick);
+  if(!speed)stopFrame();
+}
+function settle(){speed=0;tx=ty=0;}
+function pulse(i){
+  activate(i);touchTimer=setTimeout(settle,3500);
+}
+function aim(el,e){
+  const r=el.getBoundingClientRect();
+  const limit=n=>Math.max(-1,Math.min(n,1));
+  tx=limit(2*(e.clientX-r.left)/r.width-1);ty=limit(2*(e.clientY-r.top)/r.height-1);
+}
+let touch=false;
+routes.forEach((el,i)=>{
+  el.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='touch')return;
+    touch=false;activate(i);aim(el,e);
+  });
+  el.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){aim(el,e);if(!speed&&!reduced.matches)activate(i);}});
+  el.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')settle();});
+  el.addEventListener('pointerdown',e=>{touch=e.pointerType==='touch';});
+  el.addEventListener('focus',()=>{if(!touch&&el.matches(':focus-visible'))activate(i);});
+  el.addEventListener('blur',()=>{if(!touch)settle();});
+  el.addEventListener('click',e=>{
+    if((touch||e.pointerType==="touch")&&e.detail!==0&&armed!==i&&!e.target.closest('svg')){
+      e.preventDefault();armed=i;pulse(i);
+    }else{armed=-1;touch=false;}
+  });
+});
+art.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){activate(current);aim(art,e);}});
+art.addEventListener('pointermove',e=>{aim(art,e);if(!speed&&!reduced.matches)activate(current);});
+art.addEventListener('pointerdown',e=>{
+  aim(art,e);
+  if(e.pointerType==='touch')pulse(current);else activate(current);
+});
+art.addEventListener('pointerup',e=>{if(e.pointerType==='touch')pulse(current);});
+function touchArea(){
+  const fits=document.documentElement.scrollHeight<=window.innerHeight+2;
+  art.style.setProperty('touch-action',fits?'none':'pan-y');
+}
+window.addEventListener('resize',touchArea);
+art.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')settle();});
+art.addEventListener('pointercancel',settle);
+window.addEventListener('blur',settle);
+window.addEventListener('keydown',e=>{touch=false;if(e.key==='Escape'&&!home.hidden){stopFrame();}else if(e.key==='Escape'&&home.hidden){if(document.querySelector('dialog[open]'))return;location.hash='home';}});
+reduced.addEventListener('change',()=>{stopFrame();if(reduced.matches)paused=true;showQuote();});
+
+let idx=Math.floor(Math.random()*verses.length),paused=reduced.matches,qTimer,fadeTimer;
+const quote=$('#verses');
+let holdTimer,held=false;
+function schedule(){
+  clearTimeout(qTimer);
+  if(!paused&&!home.hidden&&!document.hidden)qTimer=setTimeout(nextQuote,26000);
+}
+function showQuote(){
+  clearTimeout(fadeTimer);
+  const v=verses[idx],offset=lang==='en'?2:0;
+  $('#line').textContent=v[offset];$('#source').textContent=v[offset+1];
+  const hint=lang==='zh'?'轻点换句，长按或按空格键'+(paused?'恢复轮换':'暂停轮换'):
+    'Click for the next line. Hold or press Space to '+(paused?'resume.':'pause.');
+  quote.title=hint;
+  quote.setAttribute('aria-description',hint);
+  quote.classList.remove('fade');
+  schedule();
+}
+function nextQuote(){
+  clearTimeout(qTimer);clearTimeout(fadeTimer);
+  idx=(idx+1+Math.floor(Math.random()*(verses.length-1)))%verses.length;
+  if(reduced.matches){showQuote();return;}
+  quote.classList.add('fade');fadeTimer=setTimeout(showQuote,380);
+}
+function togglePause(){
+  paused=!paused;
+  showQuote();
+  $('#quoteStatus').textContent=lang==='zh'?(paused?'引文已暂停':'引文继续轮换'):(paused?'Quotations paused':'Quotations resumed');
+}
+quote.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.isPrimary===false)return;
+  held=false;
+  clearTimeout(holdTimer);
+  holdTimer=setTimeout(()=>{held=true;togglePause();},560);
+});
+for(const event of ['pointerup','pointercancel','pointerleave','blur']){
+  quote.addEventListener(event,()=>clearTimeout(holdTimer));
+}
+quote.addEventListener('click',e=>{
+  if(held&&e.detail!==0){held=false;return;}
+  held=false;nextQuote();
+});
+quote.addEventListener('keydown',e=>{
+  if(e.key===' '){e.preventDefault();if(!e.repeat)togglePause();}
+});
+$('.quote').addEventListener('pointerenter',()=>clearTimeout(qTimer));
+$('.quote').addEventListener('pointerleave',schedule);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFrame();clearTimeout(qTimer);}else schedule();});
+
+function mark(on){return on?' aria-current="page"':'';}
+function say(v){return esc(pick(v,lang));}
+function media(src,alt,status,css=''){
+  return '<figure class="plate '+css+'"><button class="zoom" type="button" aria-label="'+c.view+'"><img'+picture(src,'(max-width: 635px) 72vw, min(92vw, 1250px)')+' alt="'+say(alt)+'" decoding="async"><span aria-hidden="true">＋</span></button><figcaption class="credit">'+say(status||[enText.pic,zhText.pic])+'</figcaption></figure>';
+}
+function about(){
+  const data=window.Chang.about;
+  const spiral=Array.from({length:19},(_,i)=>'<ellipse cx="300" cy="300" rx="260" ry="80" transform="rotate('+i*180/19+' 300 300)"/>').join('');
+  const contact=data.email&&/^[a-z0-9_.+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(data.email)?'<p class="contact"><a href="mailto:'+esc(data.email)+'">'+esc(data.email)+' ↗</a></p>':'';
+  return '<article class="detail extra"><div><p class="meta">'+c.about+'</p><h1>'+esc(data.name)+'</h1>'+data.bio.map(s=>'<p class="blurb">'+say(s)+'</p>').join('')+contact+'</div><svg aria-hidden="true" viewBox="0 0 600 600" fill="none" stroke="#c63420" stroke-width="1.45">'+spiral+'<circle cx="300" cy="300" r="7" fill="#c63420"/></svg></article>';
+}
+function projectCard(name,p,heading){
+  const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>';
+  // Slightly less than the real width, so that phones and laptops settle for the small copy.
+  const sizes='(max-width: 635px) 72vw, (max-width: 990px) 45vw, '+(name==='researcher'?'38vw':'27vw');
+  const cover=p.image?'<img loading="lazy" decoding="async"'+picture(p.image,sizes)+' alt="'+say(p.alt)+'">':
+    '<span class="paperCover" aria-hidden="true">'+say(p.venue||p.title)+'</span>';
+  return '<a class="projectCard" href="#'+name+'/'+p.id+'/read">'+
+    '<div class="cover">'+cover+'</div><div class="cardText">'+
+    '<p class="cardMeta">'+say(p.status)+'</p><'+heading+'>'+say(p.title)+arrow+'</'+heading+'>'+
+    '<p class="cardSummary">'+say(p.summary)+'</p></div></a>';
+}
+function researchGroup(data,kind){
+  const projects=data.items.filter(p=>p.kind===kind);
+  const years=[...new Set(projects.map(p=>p.year))].sort((a,b)=>b-a);
+  const heading=kind==='project'?data.heading:['Publications','论文发表'];
+  const empty=kind==='project'?['No projects listed yet.','暂无收录的项目。']:['No publications listed yet.','暂未收录论文。'];
+  const groups=years.map(year=>{
+    const items=projects.filter(p=>p.year===year);
+    return '<div class="yearGroup"><h3>'+year+'</h3><div class="projectGrid">'+items.map(p=>projectCard('researcher',p,'h4')).join('')+'</div></div>';
+  }).join('');
+  return '<section class="researchGroup"><h2>'+say(heading)+'</h2>'+(groups||'<p class="archiveEmpty">'+say(empty)+'</p>')+'</section>';
+}
+function section(name,j){
+  const data=window.Chang[name];
+  const grid=name==='researcher'?researchGroup(data,'project')+researchGroup(data,'publication'):
+    data.items.length?'<div class="projectGrid" role="group" aria-label="'+say(data.heading)+'">'+data.items.map(p=>projectCard(name,p,'h2')).join('')+'</div>':
+    '<section class="researchGroup"><h2>'+say(data.heading)+'</h2><p class="archiveEmpty">'+say(data.empty)+'</p></section>';
+  return '<div class="collection"><header class="collectionHead"><div class="large"><h1 class="'+classes[j]+'" data-face="'+faces[j+1]+'">'+c.labels[j]+'</h1></div>'+
+    '<p class="blurb">'+say(data.intro)+'</p></header>'+grid+'</div>';
+}
+function reference(p){
+  if(p.kind!=='publication')return '';
+  const citation=[p.authors,p.venue].filter(Boolean).map(say).join(' · ');
+  const doi=p.doi?'<a class="doi" rel="noopener noreferrer" target="_blank" href="https://doi.org/'+p.doi.split('/').map(encodeURIComponent).join('/')+'">DOI '+esc(p.doi)+' ↗</a>':'';
+  return citation||doi?'<div class="citation">'+citation+doi+'</div>':'';
+}
+function moreMedia(m){
+  if(m.type==='video'){
+    const poster=m.poster?' poster="'+assetURL(m.poster)+'"':'';
+    return '<figure><video src="'+assetURL(m.src)+'"'+poster+' controls playsinline preload="metadata" aria-label="'+say(m.label)+'"></video><figcaption class="credit">'+say(m.label)+'</figcaption></figure>';
+  }
+  if(m.type==='pdf')return '<a class="fileLink" href="'+assetURL(m.src)+'" target="_blank" rel="noopener noreferrer">'+say(m.label)+' · PDF ↗</a>';
+  return media(m.src,m.alt,m.label);
+}
+function article(name,j,n){
+  const data=window.Chang[name],p=data.items[n],category=c.labels[j];
+  const idx=(n+1)%data.items.length,next=data.items[idx];
+  return '<article class="reader"><div class="pageTitle"><a class="return" href="#'+name+'">← '+category+'</a><h1>'+say(p.title)+'</h1><p class="meta">'+(p.year?p.year+' · ':'')+say(p.status)+'</p>'+reference(p)+'<p class="lead">'+say(p.summary)+'</p></div>'+
+  (p.image?media(p.image,p.alt,p.credit,'heroPlate'):'')+
+  '<div class="prose">'+(p.paragraphs||[]).map(s=>'<p>'+say(s)+'</p>').join('')+'</div>'+
+  (p.media||[]).map(moreMedia).join('')+
+  '<nav class="after"><a href="#'+name+'">← '+category+'</a>'+(idx===n?'':'<a href="#'+name+'/'+next.id+'/read">'+say(next.title)+' →</a>')+'</nav></article>';
+}
+const lightbox=document.createElement('dialog');
+lightbox.className='lightbox';
+lightbox.innerHTML='<button type="button" class="dismiss">×</button><img alt="">';
+document.body.append(lightbox);
+lightbox.addEventListener('click',()=>lightbox.close());
+lightbox.addEventListener('close',()=>{lightbox.querySelector('img').removeAttribute('src');document.body.classList.remove('locked');});
+inside.addEventListener('click',e=>{
+  const button=e.target.closest('.zoom');
+  if(!button)return;
+  const img=button.querySelector('img'),big=lightbox.querySelector('img');
+  big.src=img.src;big.alt=img.alt;
+  lightbox.querySelector('button').setAttribute('aria-label',c.close);
+  lightbox.setAttribute('aria-label',img.alt);
+  lightbox.showModal();document.body.classList.add('locked');
+});
+function render(reset=false,freshHome=false,languageOnly=false){
+  const {name,item,full}=parseRoute(location.hash),j=ids.indexOf(name);
+  const switched=activePage!==name;
+  const previousItem=inside.dataset.article;
+  inside.dataset.article=full&&j>=0?String(item):'';
+  if(lightbox.open)lightbox.close();
+  activePage=name;
+  c=lang==='zh'?zhText:enText;
+  document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
+  document.body.classList.toggle('inner',name!=='home');
+  home.hidden=name!=='home';inside.hidden=!home.hidden;
+  $('.jump').hidden=!home.hidden;
+  $('.jump').setAttribute('aria-label',c.sections);
+  $('.siteLinks').setAttribute('aria-label',c.more);
+  $('.brand').setAttribute('aria-label','Chang · '+c.home);
+  const entry=window.Chang[name]?.items?.[item];
+  document.title='Chang — '+(full&&entry?pick(entry.title,lang):j>=0?c.labels[j]:name==='home'?c.labels.join(' · '):c[name]);
+  for(const key of ['about']){
+    const link=$('#'+key+'Link');link.title=c[key];link.setAttribute('aria-label',c[key]);
+    if(name===key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  }
+  $('.jump').innerHTML=c.labels.map((s,i)=>'<a href="#'+ids[i]+'"'+mark(i===j)+'>'+s+'</a>').join('');
+  const language=$('#language'),toChinese=lang==='en';
+  language.textContent=toChinese?'中':'EN';
+  language.lang=toChinese?'zh-Hans':'en';
+  language.title=toChinese?'切换到中文':'Switch to English';
+  language.setAttribute('aria-label',language.title);
+  routes.forEach((el,i)=>{el.querySelector('span').textContent=c.labels[i];el.setAttribute('aria-label',c.labels[i]+(matchMedia('(pointer: coarse)').matches?' · '+c.touch:''));});
+  if(!languageOnly||name!=='home'){
+    armed=-1;clearTimeout(touchTimer);stopFrame();
+  }
+  document.body.style.setProperty('--active',tones[j]||'#1a1a18');
+  if(j>=0)activate(j,false);
+  if(name==='home'){
+    inside.textContent='';
+    if(switched||freshHome)composeHome(true);
+    if(!languageOnly)activate(current,false);
+  }
+  else if(name==='about')inside.innerHTML=about();
+  else inside.innerHTML=full?article(name,j,item):section(name,j);
+  if(reset){
+    let target;
+    if(!switched&&j>=0&&!full&&previousItem){
+      const prior=window.Chang[name].items[Number(previousItem)];
+      if(prior)target=inside.querySelector('a[href="#'+name+'/'+prior.id+'/read"]');
+    }
+    if(target)target.scrollIntoView({block:'center'});
+    else window.scrollTo(0,0);
+    if(home.hidden)(target||inside).focus({preventScroll:true});
+  }
+  showQuote();
+  if(!home.hidden)touchArea();
+}
+$('#language').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';render(false,false,true);});
+$('.brand').addEventListener('click',e=>{
+  if(activePage!=='home'||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();
+  render(true,true);
+});
+window.addEventListener('pageshow',e=>{
+  if(e.persisted&&activePage==='home'&&parseRoute(location.hash).name==='home')render(true,true);
+});
+window.addEventListener('hashchange',()=>render(true));
+render();
