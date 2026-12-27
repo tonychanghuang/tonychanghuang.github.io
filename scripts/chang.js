@@ -334,8 +334,8 @@ window.Chang.notes = {
       paragraphs: [
         ['At the tail end of 2026, I watched *The Matrix* once again. What struck me is that, more than twenty years ago, the film was already stressing that AI had stolen control from humanity, and that human life might be confined to a space held hostage by AI, seeking nothing more than the pleasures of the senses.',
          '今天站在 2026 年的尾巴上，又一次看了《黑客帝国》。我感觉，这部电影在 20 多年前就已经强调了，人类被 AI 窃取了控制权，人类的生命可能被局限在 AI 所挟制的空间中，寻求感官乐趣而已。'],
-        ['But the film had already answered the question of what the senses are. They may be nothing more than a kind of neural signal, an instruction from a computer.',
-         '但电影其实已经回答了感官是什么。感官可能就是电脑的一种神经信号指令而已。'],
+        ['But the film had already answered the question of what the senses are. They may be nothing more than a kind of neural signal, an instruction from the brain.',
+         '但电影其实已经回答了感官是什么。感官可能就是大脑的一种神经信号指令而已。'],
         ['Of course, we’re all now trying to strengthen our own abilities by developing tools. Our ability to innovate, to transform things, to compete, right? But when it comes to ethical review, I suddenly realised today that the phrase “for human good” isn’t empty. It’s real. Just as in *The Matrix*, humanity will eventually be swallowed up by the illusions it has built for itself.',
          '当然，我们现在都在追求通过开发工具来强化自身的能力，创新能力、改造能力，还有竞争力，对吧？但是说到道德审查，我今天突然发现，for human good 这种说法不是虚的，是真实的。就像《黑客帝国》这部电影里，人类终究会被自己所营造的虚幻所吞噬。'],
         ['That’s how it feels to watch this film again after twenty years. As a teenager, I saw *The Matrix* more as a dreamlike act of imagination. Now, to my own surprise, I can really feel that AI surpassing the intelligence of all humankind is already inevitable.',
