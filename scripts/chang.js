@@ -391,6 +391,13 @@ window.Chang.notes = {
           alt: ['A subtitled still. On a park bench the Oracle offers Neo a red candy, and they talk about whether he still has a choice.',
                 '带字幕的剧照。先知坐在长椅上递给尼奥一颗红色的糖，两人谈起他还有没有选择。'],
           caption: ['Still from The Matrix Reloaded (2003). Rights belong to the film’s owners.', '《黑客帝国 2：重装上阵》（2003）剧照，版权归片方所有']
+        },
+        {
+          src: 'assets/notes/matrix-spoon.jpg',
+          after: 12, size: [1195, 2350],
+          alt: ['Four subtitled stills. Neo studies a spoon while a boy in a robe tells him that there is no spoon, and that only he himself bends.',
+                '四格带字幕的剧照。尼奥端详一把汤匙，披着长袍的男孩告诉他，汤匙不存在，改变的是他自己。'],
+          caption: ['Stills from The Matrix (1999). Rights belong to the film’s owners.', '《黑客帝国》（1999）剧照，版权归片方所有']
         }
       ],
       reflection: {
