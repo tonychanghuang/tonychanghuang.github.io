@@ -361,7 +361,25 @@ window.Chang.notes = {
         ['So whether you’re doing research or making creative work, in the end you still have to long for truth, goodness and beauty. They may sound terribly unreal, but their value is very real. It’s just that we need a rigorous, scientific methodology to support them, and that’s what I’m in the middle of learning. So next, I must settle down, digest all this and put it into practice.',
          '所以不论是做科研还是做创作，最终还是要向往真善美的。虽然这些听起来特别虚妄，但是它确实有真真实实的价值，只不过我们要以非常严谨而科学的方法论去做支撑，而这也是我现在正在学的过程。所以接下来一定要沉下心，把这些东西消化落实。'],
         {quote: ['What the future puts in front of us isn’t really resources or knowledge. It’s whether you can truly, independently, take charge of each of your days.',
-                 '实际上，未来摆在我们面前的不是资源和知识，而是你能不能真正独立地掌控自己的每一天。']}
+                 '实际上，未来摆在我们面前的不是资源和知识，而是你能不能真正独立地掌控自己的每一天。']},
+        {heading: ['Smith the gatekeeper', '守门人史密斯']},
+        ['I mentioned the Oracle earlier. There’s one more character I’d very much like to bring up, and that’s Smith. To me, it’s Smith who really stands for another human trait, or a state of mind.',
+         '前面说到了先知，其实另外还有一个角色，我是非常想提及的，那就是史密斯（Smith）。我认为，他其实才真正代表着另外一种人类的特质，或者说是心理状态。'],
+        ['The first film had already brought up something that, twenty years later, is an important part of ethics review at major universities in Europe and America. The gatekeeper. In the film, Morpheus says that agents like Smith are the gatekeepers of the Matrix. The word isn’t good or bad in itself. In practice, though, he’s someone who holds a great deal of power.',
+         '其实在第一部里面，就已经提及了 20 年后欧美主流大学伦理审查里的一个重要环节，gatekeeper，也就是守门人。墨菲斯在电影里说，史密斯这样的特工，就是矩阵的 gatekeeper。这个词其实并没有褒义和贬义，但实际上，他是一个非常具有权柄的人。'],
+        ['In the films he’s a supervisor, a monitor, and even a kind of virus himself. Isn’t antivirus software just another kind of virus? So he’s a double-edged sword. Once he has a mind of his own and can think independently, he too wants to break free and take control, right? And yet what he’s actually doing is limiting human freedom.',
+         '他在电影里面是监督者、监控者，甚至他自身也是一种病毒。杀毒软件难道不也是另外一种病毒吗？所以他其实是一把双刃剑。他自己具备所谓的灵智、独立思考之后，也想超脱出来，想获得控制权，对吗？但是实际上，他又是在限制人类的自由。'],
+        ['As I see it, if you carry this over to real life, people like Smith also stand for a certain psychology. I wouldn’t call him a bad person. But in a real workplace, I think he may be a parasite, a parasitic beast. So could it be that he’s the true symbol of human degradation at its most extreme? A self-protection mechanism that grows out of people losing their abilities, and the will to think for themselves, because of AI? And this force may even stifle and suppress those who are naturally free-spirited or creative.',
+         '在我看来，反射到真实的生命里，史密斯这一类也代表了一种心理。我不会称他为一种坏人，但是在真实生活的职场上面，我认为他可能是一种寄生者、寄生兽。所以，他会不会才真正象征着人类极致的 degradation，退化？因为 AI 而退化了能力，退化了思考的主动性，之后衍生出来的一种自我保护机制呢？反而，这种 force 甚至会扼杀和压制那些 naturally 就有自由解放的天性，或者是有创造力的人类。'],
+        ['And isn’t Neo, in turn, a spokesperson for self-determination theory and for theories of creativity? Of course, a theory here is also a way of thinking, a kind of initiative, of personal agency.',
+         'Neo 又何尝不是自我决定理论和创造力相关理论的代言人呢？当然，理论在这里也是一种思想，一种主动性，一种自我能动性。'],
+        {heading: ['How do we face AI?', '如何面对 AI']},
+        ['So, having written this far, thought this far and talked this far, what I really want to talk about is how we face AI today. How do we benefit from it, from its efficiency, its wealth of information and the precision of its statistics? At the same time, as it develops, we’re very likely to see more and more problems of body and mind. I think the odds of that are certain to soar.',
+         '所以其实整篇文章写到这儿，想到这儿，说到这儿，我更想说的还是我们当今如何面对 AI。如何既 benefit from it，受益于它的效率，受益于它的信息情报的发达，受益于它统计结果的精准，但同时呢，我们又极有可能会随着它的发展，身心问题频出，这个概率，我认为一定会飙升。'],
+        ['So in the future, how to better expand and strengthen our own mental power may be at the core of it all, along with the thinking, the creativity and even the physical support that grow out of it.',
+         '所以未来，如何更好地去扩展或者是强大自身的这种精神力，也许会是一个核心，包括它衍生出来的思维、创造，甚至是物理层面的支撑。'],
+        ['Nobody wants to turn into a giant baby, right? That reminds me of another book, Wu Zhihong’s *Nation of Giant Infants*. So all of these things connect, even the famous Japanese manga and anime *Parasyte*. As for the connections and extensions, I’ll leave those to you, the person who may be reading this now.',
+         '谁都不想变成巨婴吧？这让我又想起了一本书，武志红的《巨婴国》。所以这几件事都连接起来了，甚至还有日本著名的动漫《寄生兽》。这方面的连接和延展，就交给可能正在阅读的你吧。']
       ],
       photos: [
         {
@@ -398,6 +416,18 @@ window.Chang.notes = {
           alt: ['Four subtitled stills. Neo studies a spoon while a boy in a robe tells him that there is no spoon, and that only he himself bends.',
                 '四格带字幕的剧照。尼奥端详一把汤匙，披着长袍的男孩告诉他，汤匙不存在，改变的是他自己。'],
           caption: ['Stills from The Matrix (1999). Rights belong to the film’s owners.', '《黑客帝国》（1999）剧照，版权归片方所有']
+        },
+        {
+          src: 'assets/notes/matrix-smiths.jpg',
+          after: 20, size: [1206, 676],
+          alt: ['Rows of identical Agent Smiths in black suits and sunglasses stand in the rain.', '一排排一模一样的史密斯，穿黑西装、戴墨镜，站在雨里。'],
+          caption: ['Still from The Matrix Revolutions (2003). Rights belong to the film’s owners.', '《黑客帝国 3：矩阵革命》（2003）剧照，版权归片方所有']
+        },
+        {
+          src: 'assets/notes/matrix-smith-shirt.jpg',
+          after: 21, size: [430, 640], small: true,
+          alt: ['Agent Smith printed on a black T-shirt, with his line about mammals below.', '印在黑色 T 恤上的史密斯，下面是他那段关于哺乳动物的台词。'],
+          caption: ['Smith on a T-shirt. Every mammal finds a balance with its surroundings, he says, but humans do not.', 'T 恤上的史密斯。他说，每一种哺乳动物都会和周围的环境保持平衡，人类却不会。']
         }
       ],
       reflection: {
@@ -409,6 +439,8 @@ window.Chang.notes = {
            '有两处我的看法不同。“必然”说得早了些。AI 在不少任务上已经胜过人，但会不会在所有方面超越全人类，仍有争论。另外，感官会骗人，信念也会。后面讲的严谨而科学的方法论，在我看来更靠得住。'],
           ['The Oracle’s line adds another problem. If the choice has already been made, what is left for us to control? “Bodhisattvas fear causes” offers one answer. Every decision today is a cause of what comes later, so the time for care is when we decide. Still, our circumstances are not all of our own choosing. Birth, luck and other people’s decisions are part of them too.',
            '先知那句话又添了一个难题。如果选择早就做好了，人还能掌控什么？“菩萨畏因”给了一个回答。今天的每个决定都是以后的因，所以谨慎要放在做决定的时候。不过环境也不全是自己选出来的，出身、运气和别人的决定都算在里面。'],
+          ['In the first film Smith compares humankind to a virus. In the sequels, he is the one who keeps copying himself. That turn suits the parasite metaphor, and it also suggests looking for the Smith in ourselves first. I would add that a gatekeeper in ethics review is often there to protect people, so what matters is whether the gatekeeper can be questioned too. And there is not yet enough evidence to say that problems of body and mind are certain to soar.',
+           '史密斯在第一部里把人类比作病毒，到了续集，不断复制的却是他自己。这一转很配“寄生”的比喻，也提醒我们先看看自己身上有没有史密斯。我想补充一点，伦理审查里的 gatekeeper 常常也在保护人，所以要看守门的人自己能不能被质疑。至于身心问题“一定会飙升”，目前的证据还不够下定论。'],
           ['Psychophysics studies how physical stimuli relate to what we feel. In the film, Cypher knows his steak isn’t real and still asks to go back into the Matrix. If touch could be simulated that well, would research on touch bring people closer to reality, or make the illusion more comfortable?',
            '心理物理学研究的，正是物理刺激和主观感受之间的关系。电影里的塞弗明知牛排是假的，还是要求回到虚拟世界。假如触觉也能模拟得这么逼真，触觉研究会让人更靠近真实，还是让虚幻变得更舒服？']
         ]
@@ -437,6 +469,16 @@ window.Chang.notes = {
             url: 'https://en.wikipedia.org/wiki/Psychophysics',
             description: ['An overview of how physical stimuli relate to the sensations they produce.',
                            '维基百科条目，讲物理刺激与它引起的感觉之间的关系，英文。']
+          },
+          {
+            title: ['Self-determination theory', '自我决定理论'],
+            url: 'https://en.wikipedia.org/wiki/Self-determination_theory',
+            description: ['An overview of the theory of motivation and the choices people make on their own.', '维基百科条目，讲人的动机和自主选择，英文。']
+          },
+          {
+            title: ['Parasyte', '寄生兽'],
+            url: 'https://en.wikipedia.org/wiki/Parasyte',
+            description: ['About the manga by Hitoshi Iwaaki and its adaptations.', '维基百科条目，介绍岩明均的漫画和改编作品，英文。']
           }
         ]
       }
