@@ -344,6 +344,13 @@ window.Chang.notes = {
          '因为我觉得，AI 的存在是人类所有智慧成果的一种复利效应，而人类自身是跟不上的。就像本金和利润，利润已经超过本金很多很多倍了，被杠杆放大了。'],
         ['So I think we should re-examine everything. Because AI exists, we look again at the value of life, the value of growth, the meaning of existence, and so on.',
          '所以我觉得，我们应该重新审视所有的东西。因为 AI 的存在，我们要重新审视生命的价值、成长的价值、存在的意义等等。'],
+        {heading: ['Bodhisattvas fear causes', '菩萨畏因，众生畏果'], book: ['The Matrix Reloaded · 2003', '《黑客帝国 2：重装上阵》 · The Matrix Reloaded · 2003']},
+        ['“You didn’t come here to make the choice. You’ve already made it. You’re here to try to understand why you made it.” That’s what the Oracle says in *The Matrix Reloaded* to Neo, the hero, the saviour the films call The One.',
+         '“You didn’t come here to make the choice. You’ve already made it. You’re here to try to understand why you made it.” 你来这里不是为了做选择，你早就选好了。你来，是想弄明白自己为什么这样选。这句话，就是先知在《黑客帝国 2：重装上阵》里，对主角 Neo，也就是电影里所称呼的救世主 The One 说的。'],
+        ['When I heard that line, what I felt most was, isn’t that just how it is? The circumstances each of us is in are already the result of decisions we once made. It’s like the Buddhist saying, “Bodhisattvas fear causes, ordinary beings fear effects.”',
+         '其实当时听到这句话，我最大的感受就是，何尝不是呢？每个人所处的环境，已经是他曾经做过的决定的结果。就像佛教里有一句话，叫“菩萨畏因，众生畏果”。'],
+        ['So my main point is this. Whether we’re planning or designing, perhaps we should stop to consider that our subconscious may hold many decisions we don’t know about. And perhaps it’s only through reading and learning that you find those who came before have already given you the answer.',
+         '所以其实我想说的重点是，不论是我们做规划、做设计，也许都应该去考虑一下，我们潜意识里可能还有很多决断是我们不知道的。也许也只有在阅读、学习的过程之中，才会发现，前人已经给了你答案。'],
         {heading: ['Not touch for touch’s sake', '不是为了触觉而触觉']},
         ['There’s something else I want to say. Thinking about the research I’m doing on touch, I found this film gave me an interesting insight too. Most of the time, nearly everything we have really is built on vision. But this film goes beyond vision itself. It’s about neural signals. And only your own conviction, by which I mean looking inwards, knowing yourself and firmly believing in yourself, can truly free you from the limits the outside world may place on you.',
          '另外我还想说，结合我目前在做的触觉研究，这部电影也给了我一个很有意思的启示。我们所有的东西，绝大部分情况下确实是以视觉作为基础的，但是这部电影其实超出了视觉本身，它讲的是一种神经信号。而只有自身的信念，也就是内视，对自己的认知，对自身坚定的认可，才能够真正超脱于外界可能给你的局限。'],
@@ -366,10 +373,24 @@ window.Chang.notes = {
         },
         {
           src: 'assets/notes/matrix-poster.jpg',
-          after: 4, size: [760, 1000], small: true,
+          after: 3, size: [760, 1000], small: true,
           alt: ['Poster for The Matrix, four figures in dark clothes and sunglasses against green falling code.',
                 '《黑客帝国》海报，四个戴墨镜、穿深色衣服的人站在绿色的代码雨前。'],
           caption: ['Poster for The Matrix (1999). Rights belong to the film’s owners.', '《黑客帝国》（1999）电影海报，版权归片方所有']
+        },
+        {
+          src: 'assets/notes/matrix-birth-of-ai.jpg',
+          after: 5, size: [1440, 1920],
+          alt: ['Three subtitled stills. Morpheus, in a red leather chair, tells Neo that in the early 21st century all of mankind celebrated the birth of A.I.',
+                '三格带字幕的剧照。墨菲斯坐在红色皮椅上告诉尼奥，21 世纪早期，全人类一起庆祝 A.I. 的诞生。'],
+          caption: ['Stills from The Matrix (1999). Rights belong to the film’s owners.', '《黑客帝国》（1999）剧照，版权归片方所有']
+        },
+        {
+          src: 'assets/notes/matrix-oracle.jpg',
+          after: 8, size: [1206, 1334],
+          alt: ['A subtitled still. On a park bench the Oracle offers Neo a red candy, and they talk about whether he still has a choice.',
+                '带字幕的剧照。先知坐在长椅上递给尼奥一颗红色的糖，两人谈起他还有没有选择。'],
+          caption: ['Still from The Matrix Reloaded (2003). Rights belong to the film’s owners.', '《黑客帝国 2：重装上阵》（2003）剧照，版权归片方所有']
         }
       ],
       reflection: {
@@ -379,6 +400,8 @@ window.Chang.notes = {
            '开头说 AI 窃取了控制权，结尾问能不能掌控自己的每一天，我觉得问的是同一件事。影片里，人造出了机器，虚幻是机器造的。控制权也许丢得比虚幻更早，就在人把决定交出去的那一刻。'],
           ['I see two things differently. “Inevitable” seems too soon to me. AI already beats people at many tasks, but whether it will surpass all of humankind in every respect is still disputed. And conviction can mislead us just as the senses can. The later line about rigorous, scientific methods seems to me the stronger safeguard.',
            '有两处我的看法不同。“必然”说得早了些。AI 在不少任务上已经胜过人，但会不会在所有方面超越全人类，仍有争论。另外，感官会骗人，信念也会。后面讲的严谨而科学的方法论，在我看来更靠得住。'],
+          ['The Oracle’s line adds another problem. If the choice has already been made, what is left for us to control? “Bodhisattvas fear causes” offers one answer. Every decision today is a cause of what comes later, so the time for care is when we decide. Still, our circumstances are not all of our own choosing. Birth, luck and other people’s decisions are part of them too.',
+           '先知那句话又添了一个难题。如果选择早就做好了，人还能掌控什么？“菩萨畏因”给了一个回答。今天的每个决定都是以后的因，所以谨慎要放在做决定的时候。不过环境也不全是自己选出来的，出身、运气和别人的决定都算在里面。'],
           ['Psychophysics studies how physical stimuli relate to what we feel. In the film, Cypher knows his steak isn’t real and still asks to go back into the Matrix. If touch could be simulated that well, would research on touch bring people closer to reality, or make the illusion more comfortable?',
            '心理物理学研究的，正是物理刺激和主观感受之间的关系。电影里的塞弗明知牛排是假的，还是要求回到虚拟世界。假如触觉也能模拟得这么逼真，触觉研究会让人更靠近真实，还是让虚幻变得更舒服？']
         ]
@@ -391,6 +414,16 @@ window.Chang.notes = {
             url: 'https://iep.utm.edu/experience-machine/',
             description: ['Robert Nozick’s thought experiment asks whether we would plug into a machine that gives us any experience we want. Internet Encyclopedia of Philosophy.',
                            '哲学家罗伯特·诺齐克的“体验机”思想实验。如果一台机器能给你任何想要的体验，你愿意接上去吗？《互联网哲学百科全书》条目，英文。']
+          },
+          {
+            title: 'The Matrix Reloaded',
+            url: 'https://en.wikiquote.org/wiki/The_Matrix_Reloaded',
+            description: ['The full exchange between Neo and the Oracle, on Wikiquote.', '尼奥和先知这段对话的完整台词，维基语录，英文。']
+          },
+          {
+            title: ['Bodhisattvas fear causes', '菩萨畏因'],
+            url: 'https://www.drbachinese.org/online_reading_simplified/dharma_talks/kaishrlu-6/volume6-ce-02.htm',
+            description: ['A talk that explains the saying, from the Dharma Realm Buddhist Association. In Chinese.', '法界佛教总会收录的开示，解释菩萨为什么畏因，众生为什么畏果。']
           },
           {
             title: 'Psychophysics',
