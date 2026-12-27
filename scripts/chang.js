@@ -326,6 +326,82 @@ window.Chang.notes = {
   empty: ['In preparation.', '整理中。'],
   items: [
     {
+      id: 'the-matrix-again',
+      date: '2026-12-26',
+      author: 'Chang Huang',
+      title: ['The Matrix, Twenty Years Later', '20年后的黑客帝国'],
+      summary: ['AI as the compound interest on everything human intelligence has achieved.', 'AI 的存在，是人类所有智慧成果的复利效应。'],
+      paragraphs: [
+        ['At the tail end of 2026, I watched *The Matrix* once again. What struck me is that, more than twenty years ago, the film was already stressing that AI had stolen control from humanity, and that human life might be confined to a space held hostage by AI, seeking nothing more than the pleasures of the senses.',
+         '今天站在 2026 年的尾巴上，又一次看了《黑客帝国》。我感觉，这部电影在 20 多年前就已经强调了，人类被 AI 窃取了控制权，人类的生命可能被局限在 AI 所挟制的空间中，寻求感官乐趣而已。'],
+        ['But the film had already answered the question of what the senses are. They may be nothing more than a kind of neural signal, an instruction from a computer.',
+         '但电影其实已经回答了感官是什么。感官可能就是电脑的一种神经信号指令而已。'],
+        ['Of course, we’re all now trying to strengthen our own abilities by developing tools. Our ability to innovate, to transform things, to compete, right? But when it comes to ethical review, I suddenly realised today that the phrase “for human good” isn’t empty. It’s real. Just as in *The Matrix*, humanity will eventually be swallowed up by the illusions it has built for itself.',
+         '当然，我们现在都在追求通过开发工具来强化自身的能力，创新能力、改造能力，还有竞争力，对吧？但是说到道德审查，我今天突然发现，for human good 这种说法不是虚的，是真实的。就像《黑客帝国》这部电影里，人类终究会被自己所营造的虚幻所吞噬。'],
+        ['That’s how it feels to watch this film again after twenty years. As a teenager, I saw *The Matrix* more as a dreamlike act of imagination. Now, to my own surprise, I can really feel that AI surpassing the intelligence of all humankind is already inevitable.',
+         '这是我 20 年之后再看这部电影的感受。十几岁的时候，感觉《黑客帝国》更多的是一种梦幻般的想象，而现在，我竟然真实地感受到，AI 的智力超越全人类，已经是一种必然了。'],
+        ['Because I think AI exists as a kind of compound interest on everything human intelligence has ever achieved, and we humans can’t keep up. It’s like principal and profit. The profit is already many, many times the principal, magnified by leverage.',
+         '因为我觉得，AI 的存在是人类所有智慧成果的一种复利效应，而人类自身是跟不上的。就像本金和利润，利润已经超过本金很多很多倍了，被杠杆放大了。'],
+        ['So I think we should re-examine everything. Because AI exists, we look again at the value of life, the value of growth, the meaning of existence, and so on.',
+         '所以我觉得，我们应该重新审视所有的东西。因为 AI 的存在，我们要重新审视生命的价值、成长的价值、存在的意义等等。'],
+        {heading: ['Not touch for touch’s sake', '不是为了触觉而触觉']},
+        ['There’s something else I want to say. Thinking about the research I’m doing on touch, I found this film gave me an interesting insight too. Most of the time, nearly everything we have really is built on vision. But this film goes beyond vision itself. It’s about neural signals. And only your own conviction, by which I mean looking inwards, knowing yourself and firmly believing in yourself, can truly free you from the limits the outside world may place on you.',
+         '另外我还想说，结合我目前在做的触觉研究，这部电影也给了我一个很有意思的启示。我们所有的东西，绝大部分情况下确实是以视觉作为基础的，但是这部电影其实超出了视觉本身，它讲的是一种神经信号。而只有自身的信念，也就是内视，对自己的认知，对自身坚定的认可，才能够真正超脱于外界可能给你的局限。'],
+        ['So the way I see it, the film can also give me some guidance right now. I’m not working on touch for touch’s sake. I still need to think firmly, clearly and on a large scale about what inspiration this offers the broader field, what contribution it makes, and even what impact it might have. If I limit myself to helping artists make an artistic expression, I may end up missing much of the other scenery.',
+         '所以在我看来，它也能够给现在的我一种指导。我并不是为了触觉而触觉，还是要坚定、清晰、宏观地去思考，这对于 broader field 有什么样的 inspiration，有什么样的 contribution，甚至会产生什么样的 impact。如果我只局限在帮助艺术家去做艺术化的表达，有可能反而忽略了更多别的风景。'],
+        ['Like today, when I came across psychophysics, research on fabrication and on tactile materials. I also saw that many people have already done what I wanted to do. If anything, they’ve pushed me to really think about things that lie further in the future, that last longer and have more universal value.',
+         '就像今天，我看到了 psychophysics，也就是心理物理学，关于 fabrication、关于触觉材料的研究。我还看到，已经有很多人完成了我想做的，他们反而激发了我，真的得去思考更未来、更长远、更有普世价值的东西。'],
+        ['So whether you’re doing research or making creative work, in the end you still have to long for truth, goodness and beauty. They may sound terribly unreal, but their value is very real. It’s just that we need a rigorous, scientific methodology to support them, and that’s what I’m in the middle of learning. So next, I must settle down, digest all this and put it into practice.',
+         '所以不论是做科研还是做创作，最终还是要向往真善美的。虽然这些听起来特别虚妄，但是它确实有真真实实的价值，只不过我们要以非常严谨而科学的方法论去做支撑，而这也是我现在正在学的过程。所以接下来一定要沉下心，把这些东西消化落实。'],
+        {quote: ['What the future puts in front of us isn’t really resources or knowledge. It’s whether you can truly, independently, take charge of each of your days.',
+                 '实际上，未来摆在我们面前的不是资源和知识，而是你能不能真正独立地掌控自己的每一天。']}
+      ],
+      photos: [
+        {
+          src: 'assets/notes/code-rain.jpg',
+          after: 1, size: [1774, 887],
+          alt: ['Greek columns, each taller than the last, stand on a chequered floor. The tallest breaks up into falling green code. A small gold column stands before the sun, and a red and a blue pill lie in front.',
+                '棋盘格地面上，希腊柱一根比一根高，最高的一根碎成绿色的代码雨。最小的金色柱子立在太阳前，近处有一红一蓝两粒药丸。'],
+          caption: ['Code rain · AI illustration', '代码雨 · AI 插画']
+        },
+        {
+          src: 'assets/notes/matrix-poster.jpg',
+          after: 4, size: [760, 1000], small: true,
+          alt: ['Poster for The Matrix, four figures in dark clothes and sunglasses against green falling code.',
+                '《黑客帝国》海报，四个戴墨镜、穿深色衣服的人站在绿色的代码雨前。'],
+          caption: ['Poster for The Matrix (1999). Rights belong to the film’s owners.', '《黑客帝国》（1999）电影海报，版权归片方所有']
+        }
+      ],
+      reflection: {
+        title: ['Who is in control?', '控制权在谁手里？'],
+        paragraphs: [
+          ['The piece opens with AI stealing control and ends by asking whether you can take charge of your own days. I read both as the same question. In the film, people built the machines and the machines built the illusion. Perhaps control slips away earlier than the illusion, at the moment we hand over our decisions.',
+           '开头说 AI 窃取了控制权，结尾问能不能掌控自己的每一天，我觉得问的是同一件事。影片里，人造出了机器，虚幻是机器造的。控制权也许丢得比虚幻更早，就在人把决定交出去的那一刻。'],
+          ['I see two things differently. “Inevitable” seems too soon to me. AI already beats people at many tasks, but whether it will surpass all of humankind in every respect is still disputed. And conviction can mislead us just as the senses can. The later line about rigorous, scientific methods seems to me the stronger safeguard.',
+           '有两处我的看法不同。“必然”说得早了些。AI 在不少任务上已经胜过人，但会不会在所有方面超越全人类，仍有争论。另外，感官会骗人，信念也会。后面讲的严谨而科学的方法论，在我看来更靠得住。'],
+          ['Psychophysics studies how physical stimuli relate to what we feel. In the film, Cypher knows his steak isn’t real and still asks to go back into the Matrix. If touch could be simulated that well, would research on touch bring people closer to reality, or make the illusion more comfortable?',
+           '心理物理学研究的，正是物理刺激和主观感受之间的关系。电影里的塞弗明知牛排是假的，还是要求回到虚拟世界。假如触觉也能模拟得这么逼真，触觉研究会让人更靠近真实，还是让虚幻变得更舒服？']
+        ]
+      },
+      reading: {
+        title: ['Further reading', '延伸阅读'],
+        links: [
+          {
+            title: 'The Experience Machine',
+            url: 'https://iep.utm.edu/experience-machine/',
+            description: ['Robert Nozick’s thought experiment asks whether we would plug into a machine that gives us any experience we want. Internet Encyclopedia of Philosophy.',
+                           '哲学家罗伯特·诺齐克的“体验机”思想实验。如果一台机器能给你任何想要的体验，你愿意接上去吗？《互联网哲学百科全书》条目，英文。']
+          },
+          {
+            title: 'Psychophysics',
+            url: 'https://en.wikipedia.org/wiki/Psychophysics',
+            description: ['An overview of how physical stimuli relate to the sensations they produce.',
+                           '维基百科条目，讲物理刺激与它引起的感觉之间的关系，英文。']
+          }
+        ]
+      }
+    },
+    {
       id: 'three-books',
       date: '2026-12-25',
       author: 'Chang Huang',
