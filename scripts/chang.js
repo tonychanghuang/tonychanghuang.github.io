@@ -326,6 +326,129 @@ window.Chang.notes = {
   empty: ['In preparation.', '整理中。'],
   items: [
     {
+      id: 'golden-age-of-bespoke',
+      date: '2026-12-28',
+      author: 'Chang Huang',
+      title: ['The Golden Age of Bespoke Digital Mimicry', '数字拟态的黄金定制时代'],
+      summary: ['AI is like a fine sword. It still takes a master to wield it.', 'AI 就像一把宝剑，还得高手用。'],
+      paragraphs: [
+        ['Since GPT-6.3 and Claude 5.6 came out, I’ve generated and developed a small app almost every day for the past three days. It made me realise that the grand ambitions we once had can all become real with the support of AI. It only comes down to whether you dare to imagine it, dare to make it, and dare to trigger the decision, right?',
+         '自从 GPT-6.3 和 Claude 5.6 上线以来，我在过去 3 天几乎每天都生成、开发了一个小程序。所以我感慨，曾经的雄心壮志，都可以在 AI 的支持之下落地实现，只是你敢不敢想，敢不敢做，敢不敢 trigger the decision，对吧？'],
+        ['Take my first one. In a single evening I generated the first application I’ve ever made on my own, socialsoniclab.com. It looks at how much the human body takes part in sound healing, and it’s a commercial project that grew out of that research.',
+         '就像我第一个，就是 1 个晚上，生成了我人生第一个自主生成的 application，就是 socialsoniclab.com。主要做的就是在声音疗愈的范围内，人的身体产生了多少参与，是由这样子的一个科研所衍生出来的一个商业项目。'],
+        ['The second I generated yesterday. It’s a project that settled out of many years of teaching, called spacexlab (www.spacexlab.cn), and it’s about children’s education. I took the modular exploration of aerospace in SpaceX and turned it into science teaching aids and knowledge, a kind of electronic LEGO-style toy and a platform for parents and children to interact.',
+         '那第 2 个项目呢，就是昨天我生成的，一个长期教育沉淀下来的项目，叫 spacexlab（www.spacexlab.cn）。这个项目就是关于少儿教育的。我把 SpaceX 里模块化的、航空航天的相关探索，转化成了科学教具和知识，做成电子乐高式的这种玩具和亲子互动平台。'],
+        ['Then the third, which is today’s. I generated a manager for my own research resources. It can monitor and feed back the time, frequency, depth and inner connections of the research I do each day, and it organises the related notes too. So on the third day, it actually took about an hour to generate this whole platform.',
+         '那第 3 个，也就是今天，我生成了我自己的科研资源的管理器。这个管理器可以监控、反馈我每天做的科研的时间、频率、深度和内在联系，还有相关的笔记的整理。所以实际上第 3 天差不多花了 1 个小时的时间，生成了以上这样子的全套的平台。'],
+        ['With this platform, I can keep a better grasp of the state of my own learning. There’s actually a lot of research showing that managing yourself while being monitored works better than relying on awareness alone.',
+         '根据这个平台，我就可以更好地去把握相关的学习状态。其实是有大量的科研证明的，在监控的状态下去进行自我管理，效果比单靠意识是要好的。'],
+        {quote: ['So I feel that in the future, every single person really can develop their own tools, to serve themselves.',
+                 '所以我感觉，未来真的每一个人都可以去开发自己的工具，为自己服务。']},
+        {heading: ['An amplifier', '放大器']},
+        ['Having done these three projects, my first and most direct feeling is that, in terms of efficiency and results, AI has actually given us a chance to accelerate. But if you haven’t thought things through, it magnifies that too. It can speed you up in exactly the wrong direction. So for better or worse, it seems to be an amplifier. Of course, it also has some ability to correct itself, so at the level of basic intelligence, it does give us the possibility of analysis.',
+         '这 3 个项目其实做下来，我的第一直观感受就是，在效率、效果层面，实际上给了我们一个加速的机会。但是如果你没有想好，它也会放大，就是它实际上会加速你南辕北辙的可能。所以实际上好与坏，它仿佛是一个放大器。当然，它实际上也有一个自动纠错的能力，所以对于基础的智能来讲，它其实给了我们一个分析的可能性。'],
+        {heading: ['A safety net', '托底']},
+        ['Take today. I met a teacher for a coffee and heard something really interesting. Students who don’t like studying will pay a ghostwriter, and they may have no idea what the assignment was even about. Ask them a question and the answer has nothing to do with it. But the students who use AI can still answer a little. That’s because AI gives them different options and helps them with the analysis, so they have taken part.',
+         '就像今天，我跟一位老师约了一杯咖啡，他跟我讲了一个特别有意思的事情，就是不爱学习的同学们会花钱在外面聘枪手，但实际上他可能压根都不知道作业的内容，答非所问。但是呢，用 AI 的学生们呢，却还能回答出一点点。原因是因为 AI 会给他不同的选项，会帮他做分析，他是有参与的。'],
+        ['So AI has really put a safety net under the student who hasn’t studied properly. Because AI, at least in the future, is bound to become a more mature agent, one that goes further in steadying and guiding the more vulnerable, who move a little slower, or, let’s say, the people below the “kill line” (question mark here).',
+         '所以实际上，AI 真正给这个没有好好学习的学生做了一个托底。因为 AI 自身，至少未来一定会作为一个更成熟的智能体，会更进一步地去规范和引导相对缓慢的这个弱势群体，或者说“斩杀线”以下的人（此处打问号）。'],
+        ['So it reveals one possible future. The worst students, or those who don’t like studying, and even people who may one day fall below the ordinary level of understanding in life, work or love, or below the kill line, may actually be the ones who benefit. I think it’s possible. But for people who want to break through, who want to pursue excellence, or who are in a state of competition, I think AI may ask more of its users.',
+         '所以其实它揭示了未来的一种可能性，就是学渣，或者说不爱学习的学生，甚至将来在生活、事业、感情上相对低于普通认知水平，或低于斩杀线的人群，反而确实是福利。在我看来有可能。但是对于想突破、想追求卓越，或者是处于竞争状态下的这种群体，我觉得 AI 可能会对使用者提出更高要求。'],
+        {heading: ['A sword needs a master', '宝剑还得高手用']},
+        ['Let me blow my own trumpet for a moment and take my current situation as an example. My daughter was born this year. I’m very happy, of course, but there’s pressure too. At the same time, my parents are getting older. So there are greater financial needs to face, and I have no choice but to create more economic value, which means I have to hold myself to a higher standard. So AI as a mere tool for efficiency is definitely not enough.',
+         '自吹自擂一下，例如我现在的状态。女儿今年出生，当然很幸福哈，但是也有压力。同时，对吧，父母年纪大了，所以其实要去面对更高的经济方面的需求，不得不去创造更多的经济价值，那就意味着我得去追求更高的标准。所以 AI 仅仅作为一个效率的工具，肯定是不够的。'],
+        ['So if you want to use it better, it’s really like a fine sword. It still takes a master to wield it. How do you become a master? The little bit of real insight I’ve gained from this round of practice is this. Compared with people of the previous era, the ones who simply used the internet and searched on Baidu, you must have a stronger logical framework and body of knowledge. You also need a more rigorous, or more thorough, standard of judgement. Only then can you make better use of this instrument, this sword.',
+         '所以如果为了更好地用它，它其实就像一把宝剑，还得高手用。所以如何成为高手，我认为，至少我这一轮实践下来得到的一点点真知灼见就是，相比于上一个时代的，或者说单纯用互联网的人群、用百度搜索的人群，你一定要有更强的逻辑框架和知识体系。同时，你还要有一个更严谨，或者说更周到的判断标准。这样子使用下来，你才能够更好地使用好这个器，或者是这把宝剑。'],
+        ['So in the end it’s still a demand on yourself. The arrival of AI means that excellent people will need to ask more of themselves in the soft abilities, the ones you can’t see.',
+         '所以实际上还是对自身的一个要求。AI 的出现，会让优秀的人在软性的、看不见的能力上面，需要有更高的要求。'],
+        {heading: ['Why “digital mimicry”', '为什么叫数字拟态']},
+        ['So AI is really taking on part of all the functions humans will have in the future. Or you could say it’s building a whole new division of labour together with us. That has forced me to reflect on education today. A supervisor from my postgraduate days also brought up the word “relocate”, and we ourselves are relocating too.',
+         '所以实际上，AI 是参与了未来人类全部职能中的一部分，或者是说，跟人类共同构建的一个全新的分工。这个让我就不得不反思当下的教育了。我研究生时代的一位导师也提及了 relocate，包括我们自身也在 relocate。'],
+        ['Why does the title of this piece say digital mimicry? Because the digital, as a tool, is really simulating a human state. It shares part of people’s work, or frees up some efficiency. But at the core, in judgement, from initiating to deciding to reviewing, I believe people have to stay in control, at least at this stage.',
+         '我今天这个文章的标题，为什么叫数字拟态？是数字它作为一个工具，它其实是在模拟人的一种状态，分担人的一部分工作，或者是说解放一部分效率。但是在内核上，在判断力上，从发起到决定到审查，我认为人是要去把控的，至少在这个阶段。'],
+        {heading: ['A dragon without its head', '缺了龙头']},
+        ['I also believe that outstanding creation in the future can’t be separated from real situations (which is also one of the reasons I work on touch). Only in a real situation can you truly initiate a better need, ask better, more accurate and more precise questions, and come up with a deeper judgement. Otherwise AI is a dragon without its head, in a state of having no master.',
+         '而且我也相信，未来卓越的创造也一定是脱离不了真实的场景的（当然，这也是为什么我要做触觉的原因之一）。因为在真实的场景里，你才能够真正地发起一个更好的需求，提出更高质量的、准确的、精准的问题，并拿出更深刻的评判。否则 AI 就是缺了龙头，对，就有一种无主的状态。'],
+        ['If you don’t understand real parents and real children, if you don’t understand how they are together, AI can’t possibly help you do it well. If you don’t understand healing, if you haven’t done a great deal of research, you won’t make a good carpet either. None of this is something AI can do for you.',
+         '如果你不了解真正的家长和孩子，你不了解亲子，AI 是不可能帮你做得好的。如果你不了解疗愈，你没有做过大量的科研，你的地毯也是做不好的。这些都不是 AI 能帮你做的。'],
+        ['But it can be your safety net. It can find the latest research. From a few scattered words of yours, it can help you trace the heights humanity has reached before, the peak that relates to your question. But it can’t take you any higher. And if you want to achieve something, whether academic, political or especially economic, it has to be higher, because that is work that belongs to the future.',
+         '但是它可以给你托底。它可以找到最新的科研成果，它可以基于你的只言片语，去帮你梳理曾经人类出现过的高度，相关的那一座高峰，但你不可能更高了。而你如果要获得不论是学术上、政治上，特别是经济上的一个成果的话，它一定是得更高的，因为它做的是未来的事情。'],
+        {heading: ['The measure of human nature', '人性的尺度']},
+        ['AI can anticipate the future, but it can’t grasp it precisely. And you, as the user, have to be responsible for whether your judgement of the future is right or wrong. You have to bear it.',
+         'AI 它可以预判未来，但它不可能精准地把握未来。而你作为使用者，你得对未来判断的对与错负责呀，你得承担呐。'],
+        ['So AI will give you part of the truth, but some of it may be judgement, or prediction. That kind of prediction is really like fortune-telling, or like all those analyses and research forecasting platforms.',
+         '所以 AI 会提供给你一部分真实，但也有可能是一部分判断，或者是预判。这种预判其实就像算命的，或者就像各种分析和这种科研预测平台一样。'],
+        ['So if you look at AI from this angle, then in essence, or from the standpoint of human nature, not much has changed.',
+         '所以如果是从这个角度来审视 AI，那本质上，或者是说从人性的角度，依然没有多大变化。'],
+        {quote: ['In the past, and even in the future, the measure of human nature is still here, and you have to hold on to it yourself.',
+                 '过去甚至未来，人性的尺度依然在这里，得靠自己去把握。']},
+        ['Perhaps that, at least, is my own summary.', '这也许至少是我自己的总结吧。']
+      ],
+      photos: [
+        {
+          src: 'assets/notes/one-thread.jpg',
+          after: 1, size: [1774, 887],
+          alt: ['Against a golden sky, one red thread becomes a sound wave above a round carpet, an orbit around a modular rocket, and a line joining points above an open book. It ends in a needle.',
+                '金色天空下，一根红线在圆形地毯上方变成声波，绕着模块火箭变成轨道，又在翻开的书上方连起一个个圆点，最后穿进一枚针。'],
+          caption: ['One thread, three shapes · AI illustration', '一根线，三种样子 · AI 插画']
+        },
+        {
+          src: 'assets/notes/hx-atlas.jpg',
+          after: 4, size: [1912, 1884],
+          alt: ['A reading journal page in HX Atlas, with a timeline of the day’s notes, an estimate of the reading time and a bar chart of the past 14 days.',
+                'HX Atlas 的阅读日历页面，上面有当天批注的时间轴、估算的阅读时长和过去 14 天的柱状图。'],
+          caption: ['HX Atlas, my research manager · Demo with simulated records', 'HX Atlas，我的科研资源管理器 · 体验版，模拟记录']
+        }
+      ],
+      reflection: {
+        title: ['Who is mimicking whom?', '最后是谁在模拟谁？'],
+        paragraphs: [
+          ['The first half asks whether you dare. The second warns that AI can speed you up in exactly the wrong direction. The two pull against each other. The first project took an evening and the third about an hour, but research and long years of teaching were already underneath them. Daring looks to me like the last step rather than the first.',
+           '前半篇问的是“敢不敢”，后半篇提醒没想好就会“加速你南辕北辙”，这两句在互相拉扯。第一个项目用了一个晚上，第三个用了一个小时，可底下早就垫着科研和长期的教学。所以在我看来，“敢”更像最后一步，不是第一步。'],
+          ['I have doubts about the safety net. Being able to answer a little shows contact with the material, not that it has been learned. In an experiment with nearly a thousand high school students in Turkey, those who practised maths with a plain GPT-4 chat scored 48% better in practice. Once it was taken away, they scored 17% worse in the exam than students who had never had it. A version built with safeguards for learning largely avoided that loss. So whether AI catches a student depends on how it is designed.',
+           '“托底”这一段我有保留。答得出一点，说明接触过，不等于学会了。土耳其有近千名高中生参加过一项实验，用普通 GPT-4 对话界面练数学的学生，练习成绩高出 48%。把 AI 拿走再考试，他们反而比从没用过的学生低 17%。换成专门为学习加了保护的版本，这个损失大体上就没有了。所以 AI 能不能托住一个学生，要看它怎么设计。'],
+          ['Disliking study and living on the edge are also two different things. In games, the “kill line” is the point where health is so low that one blow ends it. When people use it about society, they mostly mean money and the lack of any cushion against bad luck. Help with an assignment does not supply either. The question mark in the text is in the right place.',
+           '另外，不爱学习和生活脆弱是两回事。“斩杀线”在游戏里指血量低到一击就倒，用到社会上，说的多半是缺钱、扛不住意外。这些靠 AI 讲解作业补不上。正文在这里打了个问号，我觉得打得对。'],
+          ['“It can’t take you any higher” may be too absolute. AI has already predicted the structures of many proteins that no laboratory had measured. Whether that counts as higher can be argued. The line about responsibility seems to me the stronger one. Someone has to answer for the result, and that cannot be handed over.',
+           '“你不可能更高了”也许说得绝对了些。AI 已经预测出许多实验室从没测定过的蛋白质结构，这算不算更高，可以争论。在我看来，更站得住的是讲承担的那一句。结果总要有人负责，这件事交不出去。'],
+          ['At the foot of the HX Atlas page is a small line. It says that the estimate misses silent reading, and that the span from first to last record is not time spent in focus. I like that honesty. The tool can count annotations, but not the moment something becomes clear. The research on monitoring says it helps to watch your progress towards a goal. It does not say how to measure depth. Suppose that in three months you add a few extra notes to make the bars taller. Is the digital simulating you by then, or are you simulating the digital?',
+           'HX Atlas 页面底下有一行小字，说估算会漏掉静读，首末跨度也不等于专注时长。我喜欢这份诚实。它数得出批注，数不出想通的那一刻。关于自我监测的研究说的是，盯着目标的进度有用，并没有说深度该怎么量。假如三个月后，你为了让柱子高一点，多写了几条批注，那时候是数字在模拟你，还是你在模拟数字？']
+        ]
+      },
+      reading: {
+        title: ['Projects and further reading', '项目与延伸阅读'],
+        links: [
+          {
+            title: ['Soundscape Carpet', '声景地毯'],
+            url: 'https://socialsoniclab.com/',
+            description: ['The first project. Walk across a carpet and hear streams, wind and birdsong.', '第一个项目。在地毯上走，走到哪里，就听见哪里的溪流、风声和鸟鸣。']
+          },
+          {
+            title: 'spacexlab',
+            url: 'https://www.spacexlab.cn/',
+            description: ['The second project, a family space expedition in eight chapters and nineteen experiments. An independent project with no affiliation with SpaceX.',
+                           '第二个项目，八个章节、十九个实验的亲子太空探索。独立项目，与 SpaceX 公司没有关联。']
+          },
+          {
+            title: 'Does Monitoring Goal Progress Promote Goal Attainment?',
+            url: 'https://eprints.whiterose.ac.uk/id/eprint/91437/',
+            description: ['Harkin and colleagues, *Psychological Bulletin*, 2016. A review of 138 experiments on monitoring your own progress.',
+                           'Harkin 等人，《心理学公报》，2016 年。汇总了 138 项实验，看监测自己的进度有没有用，英文。']
+          },
+          {
+            title: 'Without Guardrails, Generative AI Can Harm Education',
+            url: 'https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/',
+            description: ['Knowledge at Wharton on the maths experiment in Turkey, published in *PNAS* in 2025.', '沃顿商学院对土耳其那项数学实验的介绍，论文 2025 年发表于《美国国家科学院院刊》，英文。']
+          },
+          {
+            title: ['The kill line', '斩杀线'],
+            url: 'https://mzh.moegirl.org.cn/%E6%96%A9%E6%9D%80%E7%BA%BF',
+            description: ['Where the gaming term comes from and how its meaning spread. In Chinese.', '萌娘百科条目，讲这个游戏术语的来历和后来的用法。']
+          }
+        ]
+      }
+    },
+    {
       id: 'the-matrix-again',
       date: '2026-12-26',
       author: 'Chang Huang',
